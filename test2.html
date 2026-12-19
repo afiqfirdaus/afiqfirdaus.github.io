@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Afiq Firdaus · Microwave Transmission Engineer</title>
+<meta name="description" content="Afiq Firdaus, microwave transmission engineer in Shah Alam, Malaysia. Installing, aligning and commissioning microwave links since 2017.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0D0C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0D0C'/%3E%3Cpath d='M8 34 Q16 14 24 34 T40 34 T56 34' fill='none' stroke='%23FFB547' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0D0C; --panel:#101513; --panel-2:#141B18; --line:#1E2925; --line-2:#2A3833;
+  --text:#ECE8DC; --dim:#8D978F; --faint:#5A665F;
+  --amber:#FFB547; --amber-d:rgba(255,181,71,.14); --teal:#4FD8C4;
+  --sans:'Familjen Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --r:14px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3.5vw,36px)}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;background:var(--amber);color:#111;padding:10px 14px;z-index:99;border-radius:8px}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+::selection{background:var(--amber);color:#111}
+
+/* ── Top bar ── */
+.bar{position:sticky;top:0;z-index:50;background:rgba(10,13,12,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:-.01em}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px var(--amber-d),0 0 18px var(--amber);animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.bar nav{display:none;gap:4px}
+.bar nav a{text-decoration:none;color:var(--dim);padding:8px 12px;border-radius:8px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.bar nav a:hover{color:var(--text);background:var(--panel-2)}
+@media(min-width:900px){.bar nav{display:flex}}
+.tx{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#111;background:var(--amber);padding:9px 14px;border-radius:8px;font-weight:700}
+.tx:hover{filter:brightness(1.08)}
+
+/* ── Scope hero ── */
+.scope{position:relative;border:1px solid var(--line);border-radius:calc(var(--r) + 6px);margin:18px 0 0;overflow:hidden;background:
+  radial-gradient(120% 90% at 70% 10%,rgba(255,181,71,.10),transparent 60%),
+  radial-gradient(80% 80% at 0% 100%,rgba(79,216,196,.07),transparent 60%),var(--panel)}
+.scope canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scope-in{position:relative;padding:clamp(22px,4vw,44px);min-height:min(88svh,760px);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.scope-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--dim)}
+.scope-top span b{color:var(--amber);font-weight:500}
+.live{display:inline-flex;align-items:center;gap:8px}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#5BE38A;box-shadow:0 0 10px #5BE38A}
+h1{margin:0;font:700 clamp(54px,12.5vw,176px)/.88 var(--sans);letter-spacing:-.055em}
+h1 .a{color:var(--amber);text-shadow:0 0 40px rgba(255,181,71,.35)}
+.role{margin:18px 0 0;font:500 clamp(18px,2.2vw,24px)/1.35 var(--sans);color:var(--text);max-width:34ch}
+.role span{color:var(--dim)}
+.scope-bottom{display:grid;gap:18px}
+@media(min-width:900px){.scope-bottom{grid-template-columns:1fr auto;align-items:end}}
+.readline{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line-2);background:rgba(16,21,19,.7);border-radius:8px;padding:9px 12px;font-family:var(--mono);font-size:12px;color:var(--dim);backdrop-filter:blur(6px)}
+.chip b{color:var(--text);font-weight:500;margin-left:6px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:600 15px/1 var(--sans);padding:14px 18px;border-radius:10px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--text);cursor:pointer;transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--amber)}
+.btn.pri{background:var(--amber);color:#111;border-color:var(--amber)}
+.btn.pri:hover{filter:brightness(1.07)}
+
+/* ── Section heads ── */
+section{padding:clamp(56px,8vw,104px) 0 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.sh h2{margin:6px 0 0;font:700 clamp(30px,4.6vw,54px)/1 var(--sans);letter-spacing:-.04em}
+.sh .ch{color:var(--amber)}
+.sh p{margin:0;color:var(--dim);max-width:44ch}
+
+/* ── Bento ── */
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.grid{grid-template-columns:repeat(6,1fr)}}
+.p{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative;overflow:hidden}
+.p-h{display:flex;justify-content:space-between;gap:10px;color:var(--faint);margin-bottom:16px}
+.p-h b{color:var(--dim);font-weight:500}
+@media(min-width:760px){
+  .s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s6{grid-column:span 6}
+}
+.stat b{display:block;font:700 clamp(44px,5vw,64px)/1 var(--sans);letter-spacing:-.05em}
+.stat b em{font-style:normal;color:var(--amber)}
+.stat span{display:block;color:var(--dim);margin-top:8px;font-size:15px}
+.about-p p{margin:0 0 .9em;color:#C9C6BB;font-size:17px}
+.about-p p:first-of-type{font-size:clamp(20px,2.2vw,24px);line-height:1.4;color:var(--text);letter-spacing:-.01em}
+.kv{margin:0;display:grid;gap:0}
+.kv div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:10px 0;border-top:1px dashed var(--line-2)}
+.kv div:first-child{border-top:0;padding-top:0}
+.kv dt{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);padding-top:3px}
+.kv dd{margin:0;font-size:15px}
+.kv dd span{display:block;color:var(--dim);font-size:13.5px}
+
+/* services */
+.svc{display:flex;flex-direction:column;gap:10px;min-height:170px}
+.svc .ix{font-family:var(--mono);font-size:12px;color:var(--amber)}
+.svc h3{margin:0;font:600 22px/1.15 var(--sans);letter-spacing:-.02em}
+.svc p{margin:0;color:var(--dim);font-size:15px}
+.svc svg{position:absolute;right:16px;top:16px;opacity:.5}
+
+/* meter */
+.meter{display:grid;gap:18px}
+@media(min-width:760px){.meter{grid-template-columns:1fr 1.1fr;align-items:center}}
+.fields{display:grid;gap:12px}
+.fld label{display:block;margin-bottom:6px;color:var(--faint)}
+.box{display:flex;align-items:center;background:#0B100E;border:1px solid var(--line-2);border-radius:10px;padding:0 14px;height:62px;transition:border-color .2s}
+.box:focus-within{border-color:var(--amber)}
+.box input{flex:1;min-width:0;background:transparent;border:0;color:var(--text);font:500 30px/1 var(--mono);outline:0;padding:0}
+.box .u{font-family:var(--mono);color:var(--dim);font-size:14px}
+.sign{background:var(--panel-2);border:1px solid var(--line-2);color:var(--amber);font:700 20px/1 var(--mono);width:36px;height:36px;border-radius:8px;margin-right:10px;cursor:pointer}
+.plot svg{width:100%;height:auto;display:block}
+.plot .g{stroke:var(--line);stroke-width:1}
+.plot .ax{stroke:var(--line-2);stroke-width:1.2;fill:none}
+.plot .cv{stroke:var(--teal);stroke-width:2.2;fill:none;filter:drop-shadow(0 0 6px rgba(79,216,196,.5))}
+.plot .dr{stroke:var(--amber);stroke-width:1.2;stroke-dasharray:3 4;fill:none}
+.plot .mk{fill:var(--amber);filter:drop-shadow(0 0 8px var(--amber))}
+.plot #mk{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.plot text{fill:var(--faint);font:10px var(--mono)}
+.mfoot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:var(--faint)}
+.mfoot a{color:var(--amber);text-decoration:none}
+
+/* tools */
+.tool{display:flex;flex-direction:column;gap:10px;text-decoration:none;transition:border-color .2s,transform .2s}
+.tool:hover{border-color:var(--amber);transform:translateY(-2px)}
+.tool h3{margin:0;font:600 24px/1.1 var(--sans);letter-spacing:-.02em}
+.tool p{margin:0;color:var(--dim);font-size:15px;flex:1}
+.tool code{font-family:var(--mono);font-size:12.5px;color:var(--teal);background:#0B100E;border:1px solid var(--line);border-radius:8px;padding:8px 10px;overflow-x:auto;white-space:nowrap}
+.tool .go{position:absolute;top:20px;right:20px;color:var(--amber);font-family:var(--mono)}
+
+/* networks */
+.nets{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:900px){.nets{grid-template-columns:repeat(4,1fr)}}
+.net{padding:14px}
+.net .lg{background:#F2F0EA;border-radius:9px;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden}
+.net img{width:100%;height:100%;object-fit:contain}
+.net h3{margin:14px 4px 2px;font:600 19px/1.2 var(--sans)}
+.net p{margin:0 4px;color:var(--dim);font-size:14px}
+
+/* log */
+.log{font-family:var(--mono);font-size:14px}
+.ln{display:grid;grid-template-columns:1fr;gap:6px 20px;padding:18px 0;border-top:1px solid var(--line)}
+.ln:first-child{border-top:0;padding-top:0}
+@media(min-width:760px){.ln{grid-template-columns:150px 1fr}}
+.ln .t{color:var(--amber)}
+.ln h3{margin:0;font:600 19px/1.3 var(--sans);letter-spacing:-.01em;color:var(--text)}
+.ln h3 span{color:var(--dim);font-weight:400}
+.ln ul{margin:10px 0 0;padding:0;list-style:none;color:#BFC3BA;font-family:var(--sans);font-size:15.5px}
+.ln li{padding-left:22px;position:relative;margin-bottom:6px}
+.ln li::before{content:">";position:absolute;left:0;color:var(--teal);font-family:var(--mono)}
+.ln p{margin:8px 0 0;font-family:var(--sans);font-size:15.5px;color:#BFC3BA}
+
+/* contact */
+.tx-panel{display:grid;gap:28px}
+@media(min-width:900px){.tx-panel{grid-template-columns:1fr 1.1fr;gap:40px}}
+.tx-panel h2{margin:0;font:700 clamp(40px,6vw,76px)/.95 var(--sans);letter-spacing:-.05em}
+.tx-panel h2 em{font-style:normal;color:var(--amber)}
+.tx-panel p{color:var(--dim)}
+.f{margin-bottom:14px}
+.f label{display:block;margin-bottom:6px;color:var(--faint)}
+.in{width:100%;background:#0B100E;border:1px solid var(--line-2);border-radius:10px;padding:14px;color:var(--text);font:400 16px/1.4 var(--sans)}
+.in:focus{outline:0;border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-d)}
+.in::placeholder{color:var(--faint)}
+textarea.in{min-height:140px;resize:vertical}
+.row2{display:grid;gap:14px}
+@media(min-width:620px){.row2{grid-template-columns:1fr 1fr}}
+.status{border:1px solid #2E6B48;background:#0F2219;color:#9CF0BE;border-radius:10px;padding:12px 14px;font-size:15px}
+.direct{margin-top:22px;display:grid;gap:8px}
+.direct a{color:var(--amber);text-decoration:none;border-bottom:1px dashed var(--amber)}
+
+footer{margin-top:clamp(56px,8vw,104px);border-top:1px solid var(--line);padding:24px 0 40px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;color:var(--faint)}
+.foot nav{display:flex;gap:16px;flex-wrap:wrap}
+.foot a{text-decoration:none}.foot a:hover{color:var(--amber)}
+
+.js [data-r]{opacity:0;transform:translateY(14px) scale(.99);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js [data-r].in{opacity:1;transform:none}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="logo" href="#top"><i aria-hidden="true"></i>Afiq Firdaus</a>
+    <nav aria-label="Primary">
+      <a href="#about">About</a><a href="#work">Work</a><a href="#tools">Tools</a><a href="#networks">Networks</a><a href="#log">Log</a>
+    </nav>
+    <a class="tx" href="#contact">TX › Contact</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap" id="top">
+    <div class="scope">
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <div class="scope-in">
+        <div class="scope-top mono">
+          <span class="live">Link up</span>
+          <span>CH1 <b id="band">15 GHz</b></span>
+          <span>Shah Alam · 3.07°N 101.52°E</span>
+        </div>
+        <div>
+          <h1>Afiq<br><span class="a">Firdaus</span></h1>
+          <p class="role">Microwave transmission engineer. <span>I install, align and commission the radio links that carry Malaysia's mobile traffic.</span></p>
+        </div>
+        <div class="scope-bottom">
+          <div class="readline" aria-label="Key facts">
+            <span class="chip">Field<b><span class="yrs">9</span> yrs</b></span>
+            <span class="chip">Jobs<b>1,000+</b></span>
+            <span class="chip">Radios<b>RTN · iPASO · AGS20</b></span>
+            <span class="chip">Bands<b>E · K · SDB</b></span>
+          </div>
+          <div class="cta">
+            <a class="btn pri" href="#contact">Start a job →</a>
+            <a class="btn" href="#tools">Open the tools</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sh" data-r>
+        <div><p class="mono ch">01 · About</p><h2>Field engineer.<br>Tool builder.</h2></div>
+      </div>
+      <div class="grid">
+        <div class="p s4 about-p" data-r>
+          <div class="p-h mono"><span>Profile</span><b>MTK Communication · since 2017</b></div>
+          <p>For <span class="yrs">9</span> years I have led teams on towers across Peninsular Malaysia, getting microwave links from bare steel to live traffic.</p>
+          <p>Huawei RTN is the platform I know best, and I work just as well on NEC iPASO and SIAE AGS20. Earlier in my career I also installed Huawei RAN, TI NodeB and eNodeB; today my focus is microwave transmission.</p>
+          <p>Off the tower I write software in Python, HTML and CSS, Java and Linux. The calculators on this site are what happens when those two sides meet.</p>
+        </div>
+        <div class="p s2" data-r>
+          <div class="p-h mono"><span>Spec sheet</span></div>
+          <dl class="kv">
+            <div><dt>Base</dt><dd>Shah Alam<span>Covering Peninsular Malaysia</span></dd></div>
+            <div><dt>Role</dt><dd>Engineer &amp; team lead<span>Hands-on, on site</span></dd></div>
+            <div><dt>Status</dt><dd>Full time<span>Open to freelance microwave jobs</span></dd></div>
+            <div><dt>Code</dt><dd>Python · HTML/CSS<span>Java, Linux, automation</span></dd></div>
+          </dl>
+        </div>
+        <div class="p s2 stat" data-r><div class="p-h mono"><span>Uptime</span></div><b><span class="yrs">9</span><em>y</em></b><span>In the field since 2017</span></div>
+        <div class="p s2 stat" data-r><div class="p-h mono"><span>Throughput</span></div><b>1k<em>+</em></b><span>Projects as engineer and team leader</span></div>
+        <div class="p s2 stat" data-r><div class="p-h mono"><span>Coverage</span></div><b>4</b><span>Networks: Huawei, CelcomDigi, Maxis, U Mobile</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sh" data-r>
+        <div><p class="mono ch">02 · Work</p><h2>From bare tower to live link.</h2></div>
+        <p>Same job on every network. The radio is what changes.</p>
+      </div>
+      <div class="grid">
+        <div class="p s2 svc" data-r><span class="ix">[01]</span><h3>Installation</h3><p>Outdoor and indoor units, antennas, cabling and grounding, built to survive the monsoon.</p></div>
+        <div class="p s2 svc" data-r><span class="ix">[02]</span><h3>Alignment</h3><p>Peaking both ends to the planned receive level, voltage by voltage.</p></div>
+        <div class="p s2 svc" data-r><span class="ix">[03]</span><h3>Commissioning</h3><p>Radio configuration, ping tests and clean as-built documentation.</p></div>
+        <div class="p s3 svc" data-r><span class="ix">[04]</span><h3>Troubleshooting</h3><p>Tracking down dropped or degraded links: connectors, interference, misaligned dishes.</p></div>
+        <div class="p s3 svc" data-r><span class="ix">[05]</span><h3>Swaps &amp; upgrades</h3><p>New radios and more capacity, with as little downtime for the network as possible.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="wrap">
+      <div class="sh" data-r>
+        <div><p class="mono ch">03 · Tools</p><h2>RF calculators, free to use.</h2></div>
+        <p>Built for alignment day. Try the converter right here.</p>
+      </div>
+      <div class="grid">
+        <div class="p s6" role="group" aria-labelledby="mt" data-r>
+          <div class="p-h mono"><span id="mt">RSSI voltage ↔ RSL · Huawei curve</span><b>Live</b></div>
+          <div class="meter">
+            <div class="fields">
+              <div class="fld"><label class="mono" for="v">Multimeter reading</label><div class="box"><input id="v" inputmode="decimal" autocomplete="off" value="2.50"><span class="u">V</span></div></div>
+              <div class="fld"><label class="mono" for="rsl">Receive level</label><div class="box"><button class="sign" id="sg" type="button" aria-label="Sign: negative. Press to switch.">−</button><input id="rsl" inputmode="decimal" autocomplete="off" value="51.85"><span class="u">dBm</span></div></div>
+            </div>
+            <div class="plot">
+              <svg viewBox="0 0 320 170" aria-hidden="true">
+                <path class="g" d="M40 20H300M40 52.7H300M40 85.4H300M40 118.1H300M92 20V150M144 20V150M196 20V150M248 20V150M300 20V150"/>
+                <path class="ax" d="M40 20V150H300"/>
+                <path class="cv" d="M40 150 300 20"/>
+                <g id="mk" style="transform:translate(170px,85px)"><path class="dr" id="dr" d="M0 0V65M0 0H-130"/><circle class="mk" r="6"/></g>
+                <text x="40" y="164" text-anchor="middle">0</text><text x="92" y="164" text-anchor="middle">1</text><text x="144" y="164" text-anchor="middle">2</text><text x="196" y="164" text-anchor="middle">3</text><text x="248" y="164" text-anchor="middle">4</text><text x="300" y="164" text-anchor="middle">5V</text>
+                <text x="34" y="153" text-anchor="end">−92</text><text x="34" y="89" text-anchor="end">−52</text><text x="34" y="24" text-anchor="end">−12</text>
+              </svg>
+            </div>
+          </div>
+          <div class="mfoot mono"><span>RSL = 15.9 × V − 91.6</span><a href="https://afiqz.com/v1/RSSI.html" target="_blank" rel="noopener">Full converter ↗</a></div>
+        </div>
+        <a class="p s2 tool" href="https://afiqz.com/v1/RSSI.html" target="_blank" rel="noopener" data-r><span class="mono" style="color:var(--faint)">T1 · Alignment</span><span class="go" aria-hidden="true">↗</span><h3>RSSI to Voltage</h3><p>Multimeter voltage to receive level in dBm, and back, on the Huawei calibration curve.<span class="sr-only"> (opens in a new tab)</span></p><code>V = (RSL + 91.6) ÷ 15.9</code></a>
+        <a class="p s2 tool" href="https://afiqz.com/v1/LinkBudgetV2.html" target="_blank" rel="noopener" data-r><span class="mono" style="color:var(--faint)">T2 · Planning</span><span class="go" aria-hidden="true">↗</span><h3>Link Budget</h3><p>Receive level and fade margin in clear sky and rain, with Malaysian rain zones and ITU-R P.838-3 and P.530-17.<span class="sr-only"> (opens in a new tab)</span></p><code>RSL = Ptx + Ga + Gb − FSPL − L</code></a>
+        <a class="p s2 tool" href="https://afiqz.com/v1/FSPL.html" target="_blank" rel="noopener" data-r><span class="mono" style="color:var(--faint)">T3 · Planning</span><span class="go" aria-hidden="true">↗</span><h3>FSPL Calculator</h3><p>Free-space path loss from frequency and distance, with the working shown term by term.<span class="sr-only"> (opens in a new tab)</span></p><code>20log f + 20log d + 32.44</code></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="networks">
+    <div class="wrap">
+      <div class="sh" data-r>
+        <div><p class="mono ch">04 · Networks</p><h2>Links I have built for.</h2></div>
+      </div>
+      <div class="nets">
+        <article class="p net" data-r><div class="lg"><img src="img/huawei.jpg" alt="Huawei logo" width="960" height="781" loading="lazy" onerror="this.remove()"></div><h3>Huawei</h3><p>RTN microwave, my main platform.</p></article>
+        <article class="p net" data-r><div class="lg"><img src="img/celcomdigi.jpg" alt="CelcomDigi logo" width="960" height="574" loading="lazy" onerror="this.remove()"></div><h3>CelcomDigi</h3><p>Huawei RTN and SIAE AGS20.</p></article>
+        <article class="p net" data-r><div class="lg"><img src="img/maxis.jpg" alt="Maxis logo" width="960" height="541" loading="lazy" onerror="this.remove()"></div><h3>Maxis</h3><p>Huawei RTN and NEC iPASO.</p></article>
+        <article class="p net" data-r><div class="lg"><img src="img/umobile.jpg" alt="U Mobile logo" width="960" height="502" loading="lazy" onerror="this.remove()"></div><h3>U Mobile</h3><p>Huawei RTN and NEC iPASO.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="log">
+    <div class="wrap">
+      <div class="sh" data-r>
+        <div><p class="mono ch">05 · Log</p><h2>Experience &amp; education.</h2></div>
+      </div>
+      <div class="p log" data-r>
+        <div class="ln">
+          <span class="t">2017 → now</span>
+          <div><h3>Microwave Telecommunication Engineer <span>· MTK Communication</span></h3>
+            <ul>
+              <li>Engineer and team leader on more than a thousand jobs across Peninsular Malaysia.</li>
+              <li>Install, align, configure and troubleshoot Huawei RTN, NEC iPASO and SIAE AGS20 links, including swaps and upgrades.</li>
+              <li>Commission links, prove them with ping tests and document the results.</li>
+              <li>Earlier on, installed Huawei eNodeB and gave on-site hardware support.</li>
+            </ul></div>
+        </div>
+        <div class="ln">
+          <span class="t">2016 → 2017</span>
+          <div><h3>IT Technician, internship <span>· Scrap Computer Trading</span></h3>
+            <ul><li>Diagnosed and fixed hardware and software faults.</li><li>Built web pages in HTML and CSS.</li></ul></div>
+        </div>
+        <div class="ln">
+          <span class="t">2014 → 2017</span>
+          <div><h3>Diploma in Electronic Engineering (Communication) <span>· Politeknik Sultan Idris Shah</span></h3>
+            <p>Analogue and digital systems, RF fundamentals and transmission networks.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="p tx-panel" style="padding:clamp(22px,4vw,44px)" data-r>
+        <div>
+          <p class="mono ch" style="color:var(--amber);margin:0 0 14px">06 · Transmit</p>
+          <h2>Got a link<br>to <em>bring up?</em></h2>
+          <p>Send the sites, the equipment and your timeline. I work full time and take on freelance microwave jobs across Peninsular Malaysia.</p>
+          <div class="direct mono"><span style="color:var(--faint)">Direct</span><a class="em" data-show href="#contact">Use the form</a></div>
+        </div>
+        <form id="form" method="post" action="#contact">
+          <input type="hidden" name="_subject" value="New message via afiqz.com">
+          <input type="hidden" name="_next" value="https://afiqz.com/test2.html?sent=1#contact">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="row2">
+            <div class="f"><label class="mono" for="n">Name</label><input class="in" id="n" name="Name" autocomplete="name" placeholder="Your name" required></div>
+            <div class="f"><label class="mono" for="e">Email</label><input class="in" id="e" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
+          </div>
+          <div class="f"><label class="mono" for="m">Payload</label><textarea class="in" id="m" name="Message" placeholder="Sites, equipment, number of links, timeline" required></textarea></div>
+          <p class="status" id="st" role="status" hidden></p>
+          <button class="btn pri" id="sb" type="submit">Transmit message →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot mono">
+    <span>© <span id="yr">2026</span> Afiq Firdaus · afiqz.com</span>
+    <nav aria-label="Footer">
+      <a href="https://afiqz.com/v1/RSSI.html" target="_blank" rel="noopener">RSSI</a>
+      <a href="https://afiqz.com/v1/LinkBudgetV2.html" target="_blank" rel="noopener">Link budget</a>
+      <a href="https://afiqz.com/v1/FSPL.html" target="_blank" rel="noopener">FSPL</a>
+      <a class="em" href="#contact">Email</a>
+      <a href="#top">↑ Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(i){return document.getElementById(i)};
+  var now=new Date(), y=now.getFullYear()-2017;
+  document.querySelectorAll('.yrs').forEach(function(e){e.textContent=y});
+  $('yr').textContent=now.getFullYear();
+
+  // ── Scope canvas: graticule + carrier trace ──
+  var cv=$('wave'), cx=cv.getContext('2d'), W=0, H=0, dpr=1;
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bands=[7,13,15,18,23,38,80], bi=2, t0=performance.now();
+  function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+  function draw(t){
+    cx.clearRect(0,0,W,H);
+    var cols=12, rows=8, gx=W/cols, gy=H/rows;
+    cx.strokeStyle='rgba(236,232,220,.05)';cx.lineWidth=1;cx.beginPath();
+    for(var i=1;i<cols;i++){cx.moveTo(i*gx,0);cx.lineTo(i*gx,H)}
+    for(var j=1;j<rows;j++){cx.moveTo(0,j*gy);cx.lineTo(W,j*gy)}
+    cx.stroke();
+    cx.strokeStyle='rgba(236,232,220,.09)';cx.beginPath();cx.moveTo(0,H*.58);cx.lineTo(W,H*.58);cx.stroke();
+    var s=(t-t0)/1000, mid=H*.58, f=bands[bi];
+    var k=0.006+f*0.00028;
+    function trace(alpha,width,off,amp,col){
+      cx.strokeStyle=col.replace('A',alpha);cx.lineWidth=width;cx.beginPath();
+      for(var x=0;x<=W;x+=2){
+        var env=Math.exp(-Math.pow((x/W-.62)/.34,2));
+        var yv=mid+Math.sin(x*k-s*3.2+off)*amp*env*(0.75+0.25*Math.sin(x*0.004+s));
+        x?cx.lineTo(x,yv):cx.moveTo(x,yv);
+      }
+      cx.stroke();
+    }
+    trace(.12,10,0,H*.16,'rgba(255,181,71,A)');
+    trace(.9,2,0,H*.16,'rgba(255,181,71,A)');
+    trace(.35,1.4,1.7,H*.08,'rgba(79,216,196,A)');
+    if(!still)requestAnimationFrame(draw);
+  }
+  size();addEventListener('resize',function(){size();if(still)draw(t0)});
+  requestAnimationFrame(draw);
+  if(!still)setInterval(function(){bi=(bi+1)%bands.length;$('band').textContent=bands[bi]+' GHz'},3200);
+
+  // ── RSSI ↔ RSL ──
+  var vI=$('v'), rI=$('rsl'), sg=$('sg'), neg=true, mk=$('mk'), dr=$('dr');
+  function num(s){var n=parseFloat(String(s).replace(',','.').replace(/[^0-9.]/g,''));return isFinite(n)?n:NaN}
+  function setSign(n){neg=n;sg.textContent=n?'−':'+';sg.setAttribute('aria-label','Sign: '+(n?'negative':'positive')+'. Press to switch.')}
+  function plot(v){var c=Math.max(0,Math.min(5,v)),x=40+c*52,yy=150-c*26;mk.style.transform='translate('+x+'px,'+yy+'px)';dr.setAttribute('d','M0 0V'+(150-yy)+'M0 0H'+(40-x))}
+  function fromV(){var v=num(vI.value);if(isNaN(v)){rI.value='';return}var r=15.9*v-91.6;setSign(r<0);rI.value=Math.abs(r).toFixed(2);plot(v)}
+  function fromR(){var m=num(rI.value);if(isNaN(m)){vI.value='';return}var v=((neg?-m:m)+91.6)/15.9;vI.value=v.toFixed(2);plot(v)}
+  vI.addEventListener('input',fromV);
+  rI.addEventListener('input',function(){var c=rI.value.trim().charAt(0);if(c==='-'||c==='−')setSign(true);fromR()});
+  sg.addEventListener('click',function(){setSign(!neg);fromR()});
+  fromV();
+
+  // ── reveal ──
+  var els=document.querySelectorAll('[data-r]');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e,i){if(e.isIntersecting){e.target.style.transitionDelay=(i%4)*60+'ms';e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.06});
+    els.forEach(function(e){io.observe(e)});
+  } else els.forEach(function(e){e.classList.add('in')});
+
+  // ── email + form ──
+  var addr=['afiq','afiqz.com'].join('@');
+  document.querySelectorAll('.em').forEach(function(a){a.href='mailto:'+addr;if(a.hasAttribute('data-show'))a.textContent=addr});
+  var form=$('form'), st=$('st'), sb=$('sb');
+  form.action='https://formsubmit.co/'+addr;
+  if(new URLSearchParams(location.search).has('sent')){st.textContent='Message received. Thank you, I will reply soon.';st.hidden=false;history.replaceState(null,'',location.pathname+location.hash)}
+  form.addEventListener('submit',function(){sb.disabled=true;sb.textContent='Transmitting…'});
+  addEventListener('pageshow',function(){sb.disabled=false;sb.textContent='Transmit message →'});
+})();
+</script>
+</body>
+</html>
