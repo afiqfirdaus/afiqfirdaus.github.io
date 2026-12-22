@@ -541,6 +541,31 @@ h1 {
 .bits-key .k-net::before { background: var(--spruce); }
 .bits-key .k-host::before { background: var(--sheet); }
 
+/* ── IP CALCULATOR ────────────────────────────────────────── */
+.ip-calc h1 { word-spacing: 0.12em; }
+.hint.err { color: var(--red-text); font-weight: 500; }
+.ip-calc .input:has([aria-invalid="true"]) { border-color: var(--red-text); }
+
+/* the longest network, 255.255.255.255/32, always fits its panel */
+.ip-calc .readouts { container-type: inline-size; grid-template-columns: minmax(0, 1fr); }
+.ip-calc .readout dd { font-size: clamp(16px, calc((100cqw - 28px) / 11), 40px); }
+.ip-calc .row.total { padding-left: 10px; }
+
+/* subnet table: one card per subnet until all four columns fit */
+@media (max-width: 899px) {
+  .ip-calc .ref, .ip-calc .ref tbody { display: block; }
+  .ip-calc .ref thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+  .ip-calc .scroll-x { position: relative; }
+  .ip-calc .ref tr { display: block; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+  .ip-calc .ref tr:last-child { border-bottom: 0; }
+  .ip-calc .ref td, .ip-calc .ref td:last-child { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 0 12px; padding: 2px 0; border: 0; text-align: right; white-space: normal; }
+  .ip-calc .ref td:first-child::before { content: 'Subnet'; }
+  .ip-calc .ref td[data-label]::before { content: attr(data-label); }
+  .ip-calc .ref td::before { font-family: var(--font-body); font-size: 14px; font-weight: 400; color: var(--slate); }
+  .ip-calc .ref tr.is-here { background: var(--paper); box-shadow: inset 4px 0 0 var(--orange); }
+  .ip-calc .ref tr.is-here td { background: none; box-shadow: none; }
+}
+
 /* ── FOOTER ───────────────────────────────────────────────── */
 .site-footer {
   background: var(--spruce-deep);
@@ -609,6 +634,25 @@ h1 {
   .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
   .sticky { position: sticky; top: 88px; }
   .panel-body { padding: 20px 18px; }
+}
+
+/* IP calculator rows: every formula starts on the same line */
+@media (min-width: 620px) {
+  .ip-calc .row { grid-template-columns: 148px minmax(0, 1fr) auto; }
+}
+
+/* two narrow columns: put the formula under the name again */
+@media (min-width: 960px) and (max-width: 1199px) {
+  .ip-calc .row { grid-template-columns: minmax(0, 1fr) auto; }
+  .ip-calc .row-formula { grid-column: 1; }
+  .ip-calc .row-value { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+/* line the tool tabs up with the page content */
+@media (min-width: 1160px) {
+  .tabs ul { margin: 0 var(--gutter); }
+  .tabs li:first-child { border-left: 1px solid var(--rule-strong); }
+  .tabs li:last-child { border-right: 1px solid var(--rule-strong); }
 }
 
 @media print {

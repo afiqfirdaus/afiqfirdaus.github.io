@@ -40,7 +40,7 @@
   </div>
 </nav>
 
-<main id="main">
+<main id="main" class="ip-calc">
   <div class="wrap">
 
     <div class="title-block">
@@ -59,9 +59,10 @@
               <div class="field">
                 <div class="field-top"><label class="label" for="addr">IPv4 address</label></div>
                 <div class="input">
-                  <input type="text" id="addr" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" value="192.168.10.25" placeholder="e.g. 192.168.10.25">
+                  <input type="text" id="addr" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" value="192.168.10.25" placeholder="e.g. 192.168.10.25" aria-describedby="addrErr addrHint">
                 </div>
-                <p class="hint">You can also type it with the prefix, such as 10.10.1.5/29, or with a mask, such as 10.10.1.5 255.255.255.248.</p>
+                <p class="hint err" id="addrErr" hidden></p>
+                <p class="hint" id="addrHint">You can also type it with the prefix, such as 10.10.1.5/29, or with a mask, such as 10.10.1.5 255.255.255.248.</p>
               </div>
               <div class="field">
                 <div class="field-top">
@@ -73,9 +74,10 @@
                 </div>
                 <div class="input">
                   <span class="unit" aria-hidden="true" style="padding:0 0 0 12px">/</span>
-                  <input type="number" id="prefix" min="0" max="32" step="1" inputmode="numeric" value="26">
+                  <input type="number" id="prefix" min="0" max="32" step="1" inputmode="numeric" value="26" aria-describedby="prefixErr">
                   <span class="unit" id="maskUnit">255.255.255.192</span>
                 </div>
+                <p class="hint err" id="prefixErr" hidden></p>
               </div>
             </div>
           </div>
@@ -128,13 +130,13 @@
           <div class="row"><span class="row-name">Subnet mask</span><span class="row-formula">prefix as dotted decimal</span><span class="row-value" id="v-mask">—</span></div>
           <div class="row"><span class="row-name">Wildcard mask</span><span class="row-formula">NOT mask, for ACLs and OSPF</span><span class="row-value" id="v-wild">—</span></div>
           <div class="row"><span class="row-name">Network address</span><span class="row-formula">address AND mask</span><span class="row-value" id="v-net">—</span></div>
-          <div class="row"><span class="row-name">Broadcast address</span><span class="row-formula">network OR wildcard</span><span class="row-value" id="v-bcast">—</span></div>
-          <div class="row"><span class="row-name">First usable host</span><span class="row-formula">network + 1</span><span class="row-value" id="v-first">—</span></div>
-          <div class="row"><span class="row-name">Last usable host</span><span class="row-formula">broadcast − 1</span><span class="row-value" id="v-last">—</span></div>
+          <div class="row"><span class="row-name">Broadcast address</span><span class="row-formula" id="f-bcast">network OR wildcard</span><span class="row-value" id="v-bcast">—</span></div>
+          <div class="row"><span class="row-name">First usable host</span><span class="row-formula" id="f-first">network + 1</span><span class="row-value" id="v-first">—</span></div>
+          <div class="row"><span class="row-name">Last usable host</span><span class="row-formula" id="f-last">broadcast − 1</span><span class="row-value" id="v-last">—</span></div>
           <div class="row"><span class="row-name">Total addresses</span><span class="row-formula">2^(32 − prefix)</span><span class="row-value" id="v-total">—</span></div>
-          <div class="row total"><span class="row-name">Usable hosts</span><span class="row-formula">total − 2</span><span class="row-value" id="v-usable">—</span></div>
+          <div class="row total"><span class="row-name">Usable hosts</span><span class="row-formula" id="f-usable">total − 2</span><span class="row-value" id="v-usable">—</span></div>
           <div class="row"><span class="row-name">Address class</span><span class="row-formula">classful, for reference</span><span class="row-value" id="v-class">—</span></div>
-          <div class="row"><span class="row-name">Address type</span><span class="row-formula">RFC 1918 and special ranges</span><span class="row-value" id="v-type">—</span></div>
+          <div class="row"><span class="row-name">Address type</span><span class="row-formula" id="f-type">RFC 1918 and special ranges</span><span class="row-value" id="v-type">—</span></div>
           <div class="row"><span class="row-name">Hex</span><span class="row-formula">address in hexadecimal</span><span class="row-value" id="v-hex">—</span></div>
         </div>
       </div>
@@ -155,7 +157,7 @@
             </div>
             <div class="input">
               <span class="unit" aria-hidden="true" style="padding:0 0 0 12px">/</span>
-              <input type="number" id="newPrefix" min="0" max="32" step="1" inputmode="numeric" value="28">
+              <input type="number" id="newPrefix" min="0" max="32" step="1" inputmode="numeric" value="28" aria-describedby="splitNote">
               <span class="unit" id="newMaskUnit">255.255.255.240</span>
             </div>
           </div>
@@ -163,9 +165,9 @@
         </div>
       </div>
       <div class="scroll-x" style="border-top:1px solid var(--ink)">
-        <table class="ref" id="splitTable">
-          <thead><tr><th scope="col">#</th><th scope="col">Network</th><th scope="col">Usable range</th><th scope="col">Broadcast</th></tr></thead>
-          <tbody id="splitBody"></tbody>
+        <table class="ref" id="splitTable" role="table">
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">#</th><th scope="col" role="columnheader">Network</th><th scope="col" role="columnheader">Usable range</th><th scope="col" role="columnheader">Broadcast</th></tr></thead>
+          <tbody id="splitBody" role="rowgroup"></tbody>
         </table>
       </div>
       <p class="empty" id="splitMore" hidden></p>
@@ -192,6 +194,7 @@
   $('yr').textContent = new Date().getFullYear();
 
   var MAX_ROWS = 256;
+  var COLS = ['#', 'Network', 'Usable range', 'Broadcast'];
   var DEFAULT_ADDR = '192.168.10.25', DEFAULT_PREFIX = 26, DEFAULT_SPLIT = 28;
 
   // ── Helpers: addresses are kept as unsigned 32-bit integers ──
@@ -221,22 +224,32 @@
 
   function fmt(n) { return n.toLocaleString('en-GB'); }
 
-  function addrType(n) {
-    function inNet(base, p) { return ((n & maskOf(p)) >>> 0) === parseIp(base); }
-    if (n === 0xFFFFFFFF) return 'Limited broadcast';
-    if (inNet('0.0.0.0', 8)) return '“This network” (0.0.0.0/8)';
-    if (inNet('10.0.0.0', 8) || inNet('172.16.0.0', 12) || inNet('192.168.0.0', 16)) return 'Private (RFC 1918)';
-    if (inNet('100.64.0.0', 10)) return 'Shared, carrier-grade NAT (RFC 6598)';
-    if (inNet('127.0.0.0', 8)) return 'Loopback';
-    if (inNet('169.254.0.0', 16)) return 'Link-local';
-    if (inNet('192.0.2.0', 24) || inNet('198.51.100.0', 24) || inNet('203.0.113.0', 24)) return 'Documentation (RFC 5737)';
-    if (inNet('198.18.0.0', 15)) return 'Benchmarking (RFC 2544)';
-    if (inNet('224.0.0.0', 4)) return 'Multicast';
-    if (inNet('240.0.0.0', 4)) return 'Reserved';
-    return 'Public';
-  }
+  // [type, where it is defined]; first match wins
+  var RANGES = [
+    ['255.255.255.255', 32, 'Limited broadcast', 'RFC 919'],
+    ['0.0.0.0', 8, 'This network', '0.0.0.0/8, RFC 1122'],
+    ['10.0.0.0', 8, 'Private', '10.0.0.0/8, RFC 1918'],
+    ['172.16.0.0', 12, 'Private', '172.16.0.0/12, RFC 1918'],
+    ['192.168.0.0', 16, 'Private', '192.168.0.0/16, RFC 1918'],
+    ['100.64.0.0', 10, 'Carrier-grade NAT', '100.64.0.0/10, RFC 6598'],
+    ['127.0.0.0', 8, 'Loopback', '127.0.0.0/8, RFC 1122'],
+    ['169.254.0.0', 16, 'Link-local', '169.254.0.0/16, RFC 3927'],
+    ['192.0.0.0', 24, 'IETF protocol', '192.0.0.0/24, RFC 6890'],
+    ['192.0.2.0', 24, 'Documentation', '192.0.2.0/24, RFC 5737'],
+    ['198.51.100.0', 24, 'Documentation', '198.51.100.0/24, RFC 5737'],
+    ['203.0.113.0', 24, 'Documentation', '203.0.113.0/24, RFC 5737'],
+    ['198.18.0.0', 15, 'Benchmarking', '198.18.0.0/15, RFC 2544'],
+    ['224.0.0.0', 4, 'Multicast', '224.0.0.0/4, RFC 5771'],
+    ['240.0.0.0', 4, 'Reserved', '240.0.0.0/4, RFC 1112']
+  ];
 
-  function shortType(t) { return t.replace(/\s*\(.*\)$/, ''); }
+  function addrType(n) {
+    for (var i = 0; i < RANGES.length; i++) {
+      var r = RANGES[i];
+      if (((n & maskOf(r[1])) >>> 0) === parseIp(r[0])) return [r[2], r[3]];
+    }
+    return ['Public', 'not in a special range'];
+  }
 
   function addrClass(n) {
     var a = n >>> 24;
@@ -260,38 +273,51 @@
     return r;
   }
 
-  function clampP(v) {
-    v = parseInt(v, 10);
-    if (isNaN(v)) return null;
-    return Math.max(0, Math.min(32, v));
+  // whole number from 0 to 32, or null: "33", "2.5", "1e1" and "" are all refused
+  function readP(v) {
+    v = String(v).trim();
+    return /^\d{1,2}$/.test(v) && +v <= 32 ? +v : null;
   }
+
+  function limit(v, min) { return Math.max(min, Math.min(32, v)); }
 
   // ── Inputs ──
   var addrIn = $('addr'), prefIn = $('prefix'), newIn = $('newPrefix');
   var OUT = ['v-addr', 'v-mask', 'v-wild', 'v-net', 'v-bcast', 'v-first', 'v-last', 'v-total', 'v-usable', 'v-class', 'v-type', 'v-hex', 'outNet', 'outHosts'];
+  var ADDR_MSG = 'Enter an IPv4 address such as 192.168.10.25.';
+  var PREFIX_MSG = 'Enter a whole prefix length from 0 to 32.';
+
+  // prefix and split size before a suffix was typed into the address field
+  var before = null;
 
   function setPrefix(p) {
-    if (String(p) === prefIn.value) return;
+    if (readP(prefIn.value) === p) return;
     prefIn.value = p;
-    newIn.value = Math.min(p + 2, 32);
+    newIn.value = limit(p + 2, 0);
   }
 
-  // "10.1.1.5/29" or "10.1.1.5 255.255.255.248" typed into the address field
-  function readAddress() {
-    var raw = addrIn.value.trim();
-    var m = /^([\d.]+)\s*(?:\/\s*(\d{1,2})|\s+([\d.]+))\s*$/.exec(raw);
-    if (m) {
-      if (m[2] !== undefined) {
-        var p = clampP(m[2]);
-        if (p !== null && +m[2] <= 32) setPrefix(p);
-      } else {
-        var mk = parseIp(m[3]);
-        var pm = mk === null ? null : prefixOfMask(mk);
-        if (pm !== null) setPrefix(pm);
-      }
-      return parseIp(m[1]);
+  // "10.1.1.5", "10.1.1.5/29", "10.1.1.5/255.255.255.248" or "10.1.1.5 255.255.255.248"
+  // → { n: address, p: prefix or null } or { err: message }
+  function parseAddress(raw) {
+    var m = /^([^\s\/]+)(?:\s*\/\s*|\s+)?(.*)$/.exec(raw.trim());
+    var n = m ? parseIp(m[1]) : null;
+    if (n === null) return { err: ADDR_MSG };
+    var tail = m[2];
+    if (tail === '') return raw.indexOf('/') < 0 ? { n: n, p: null } : { err: 'Add a prefix length from 0 to 32 after the slash.' };
+    if (tail.indexOf('.') < 0) {
+      var p = raw.indexOf('/') < 0 ? null : readP(tail);
+      return p === null ? { err: 'After the address, use a prefix from /0 to /32 or a subnet mask.' } : { n: n, p: p };
     }
-    return parseIp(raw);
+    var mask = parseIp(tail);
+    var pm = mask === null ? null : prefixOfMask(mask);
+    return pm === null ? { err: tail + ' is not a valid subnet mask.' } : { n: n, p: pm };
+  }
+
+  function showError(input, el, msg) {
+    el.textContent = msg || '';
+    el.hidden = !msg;
+    if (msg) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
   }
 
   function clearAll(msg) {
@@ -299,27 +325,47 @@
     $('typeLabel').textContent = '—';
     $('empty').textContent = msg;
     $('empty').hidden = false;
+    clearSplit('Enter a valid address and prefix to see the subnets.');
+  }
+
+  function clearSplit(msg) {
     $('splitBody').textContent = '';
     $('splitCount').textContent = '—';
     $('splitMore').hidden = true;
-    $('bitsText').textContent = '';
+    $('splitNote').textContent = msg;
   }
 
   function calculate() {
-    var n = readAddress();
-    var p = clampP(prefIn.value);
-    $('maskUnit').textContent = p === null ? '' : ip(maskOf(p));
-    drawBits(n === null ? 0 : n, p === null ? 0 : p);
+    var a = parseAddress(addrIn.value);
+    if (a.p !== null && a.p !== undefined) {
+      if (!before) before = [prefIn.value, newIn.value];
+      setPrefix(a.p);
+    } else if (before) {
+      // the suffix is gone or no longer valid, so undo what it changed
+      prefIn.value = before[0];
+      newIn.value = before[1];
+      before = null;
+    }
 
-    if (n === null) { clearAll('Enter an IPv4 address such as 192.168.10.25.'); return; }
-    if (p === null) { clearAll('Enter a prefix length from 0 to 32.'); return; }
+    var n = a.err ? null : a.n;
+    var p = readP(prefIn.value);
+    var np = readP(newIn.value);
+    showError(addrIn, $('addrErr'), a.err);
+    showError(prefIn, $('prefixErr'), p === null ? PREFIX_MSG : '');
+    $('maskUnit').textContent = p === null ? '' : ip(maskOf(p));
+    $('newMaskUnit').textContent = np === null ? '' : ip(maskOf(np));
+    newIn.removeAttribute('aria-invalid');
+    drawBits(n, p);
+
+    if (n === null) { clearAll(a.err); return; }
+    if (p === null) { clearAll(PREFIX_MSG); return; }
     $('empty').hidden = true;
 
     var b = block(n, p);
     var type = addrType(n);
     $('outNet').textContent = ip(b.net) + '/' + p;
     $('outHosts').textContent = fmt(b.usable);
-    $('typeLabel').textContent = shortType(type);
+    $('typeLabel').textContent = type[0];
 
     $('v-addr').textContent = ip(n);
     $('v-mask').textContent = ip(b.mask);
@@ -329,33 +375,41 @@
     $('v-first').textContent = ip(b.first);
     $('v-last').textContent = ip(b.last);
     $('v-total').textContent = fmt(b.total);
-    $('v-usable').textContent = fmt(b.usable) + (b.note ? ', ' + b.note : '');
+    $('v-usable').textContent = fmt(b.usable);
     $('v-class').textContent = addrClass(n);
-    $('v-type').textContent = type;
+    $('v-type').textContent = type[0];
     $('v-hex').textContent = '0x' + ('00000000' + n.toString(16).toUpperCase()).slice(-8);
 
-    split(n, p);
+    // /31 and /32 do not follow the usual "minus two" rules
+    $('f-bcast').textContent = p >= 31 ? 'not used in a /' + p : 'network OR wildcard';
+    $('f-first').textContent = p >= 31 ? 'same as network' : 'network + 1';
+    $('f-last').textContent = p === 32 ? 'same as network' : p === 31 ? 'network + 1' : 'broadcast − 1';
+    $('f-usable').textContent = p === 32 ? 'single host' : p === 31 ? 'point-to-point, RFC 3021' : 'total − 2';
+    $('f-type').textContent = type[1];
+
+    split(n, p, np);
   }
 
   // ── Fig. 1: the 32 bits ──
   function drawBits(n, p) {
     for (var i = 0; i < 32; i++) {
       var el = $('b' + i);
-      el.textContent = (n >>> (31 - i)) & 1;
-      el.classList.toggle('net', i < p);
+      el.textContent = n === null ? '–' : (n >>> (31 - i)) & 1;
+      el.classList.toggle('net', p !== null && i < p);
     }
-    for (var o = 0; o < 4; o++) $('o' + o).textContent = (n >>> (24 - o * 8)) & 255;
-    $('splitLabel').textContent = p + ' network · ' + (32 - p) + ' host bits';
-    $('bitsText').textContent = p + ' network bits and ' + (32 - p) + ' host bits.';
+    for (var o = 0; o < 4; o++) $('o' + o).textContent = n === null ? '–' : (n >>> (24 - o * 8)) & 255;
+    $('splitLabel').textContent = p === null ? '—' : p + ' network · ' + (32 - p) + ' host bits';
+    $('bitsText').textContent = p === null ? '' : p + ' network bits and ' + (32 - p) + ' host bits.';
   }
 
   // ── Table 1: split the block into smaller subnets ──
-  function split(n, p) {
-    var np = clampP(newIn.value);
-    if (np === null) np = Math.min(p + 2, 32);
-    if (np < p) { np = p; }
-    newIn.value = np;
-    $('newMaskUnit').textContent = ip(maskOf(np));
+  // The field is never rewritten here, so a size can be typed digit by digit
+  function split(n, p, np) {
+    if (np === null || np < p) {
+      newIn.setAttribute('aria-invalid', 'true');
+      clearSplit(p === 32 ? 'A /32 is a single address and cannot be split.' : 'Enter a subnet size from /' + p + ' to /32.');
+      return;
+    }
 
     var parent = block(n, p);
     var count = Math.pow(2, np - p);
@@ -367,7 +421,7 @@
 
     var here = Math.floor((n - parent.net) / size);
     var start = 0;
-    if (count > MAX_ROWS && here >= MAX_ROWS) start = Math.max(0, here - Math.floor(MAX_ROWS / 2));
+    if (here >= MAX_ROWS) start = Math.min(count - MAX_ROWS, here - MAX_ROWS / 2);
     var end = Math.min(count, start + MAX_ROWS);
 
     var body = $('splitBody');
@@ -375,9 +429,16 @@
     for (var i = start; i < end; i++) {
       var s = block((parent.net + i * size) >>> 0, np);
       var tr = document.createElement('tr');
+      tr.setAttribute('role', 'row');
       if (i === here) tr.className = 'is-here';
-      [String(i + 1), ip(s.net) + '/' + np, ip(s.first) + ' – ' + ip(s.last), np >= 31 ? 'none' : ip(s.bcast)]
-        .forEach(function (t) { var td = document.createElement('td'); td.textContent = t; tr.appendChild(td); });
+      [fmt(i + 1), ip(s.net) + '/' + np, ip(s.first) + ' – ' + ip(s.last), np >= 31 ? 'none' : ip(s.bcast)]
+        .forEach(function (t, c) {
+          var td = document.createElement('td');
+          td.setAttribute('role', 'cell');
+          if (c) td.setAttribute('data-label', COLS[c]);
+          td.textContent = t;
+          tr.appendChild(td);
+        });
       frag.appendChild(tr);
     }
     body.textContent = '';
@@ -392,30 +453,51 @@
     }
   }
 
-  function step(input, d, min) {
-    var v = clampP(input.value);
-    if (v === null) v = min;
-    input.value = Math.max(min, Math.min(32, v + d));
+  // take the prefix out of the address field, keeping the values it set
+  function commitAddress() {
+    var a = parseAddress(addrIn.value);
+    if (!a.err && a.p !== null) addrIn.value = ip(a.n);
+    before = null;
+  }
+
+  function stepPrefix(d) {
+    commitAddress();
+    var p = parseInt(prefIn.value, 10);
+    setPrefix(limit((isNaN(p) ? DEFAULT_PREFIX : p) + d, 0));
+    calculate();
+  }
+
+  // smallest allowed split size, and the size to fall back on
+  function splitMin() { return readP(prefIn.value) || 0; }
+
+  function stepSplit(d) {
+    var v = parseInt(newIn.value, 10);
+    newIn.value = limit((isNaN(v) ? splitMin() : v) + d, splitMin());
     calculate();
   }
 
   addrIn.addEventListener('input', calculate);
-  addrIn.addEventListener('change', function () {
-    // tidy "10.1.1.5/29" to the bare address once the prefix has been taken from it
-    var m = /^\s*([\d.]+)\s*(\/\s*\d{1,2}|\s+[\d.]+)\s*$/.exec(addrIn.value);
-    if (m && parseIp(m[1]) !== null) { addrIn.value = m[1]; calculate(); }
-  });
+  addrIn.addEventListener('change', function () { commitAddress(); calculate(); });
   prefIn.addEventListener('input', function () {
-    var p = clampP(prefIn.value);
-    if (p !== null) newIn.value = Math.min(p + 2, 32);
+    commitAddress();
+    var p = readP(prefIn.value);
+    if (p !== null) newIn.value = limit(p + 2, 0);
     calculate();
   });
   newIn.addEventListener('input', calculate);
-  $('pMinus').addEventListener('click', function () { step(prefIn, -1, 0); });
-  $('pPlus').addEventListener('click', function () { step(prefIn, 1, 0); });
-  $('nMinus').addEventListener('click', function () { step(newIn, -1, clampP(prefIn.value) || 0); });
-  $('nPlus').addEventListener('click', function () { step(newIn, 1, clampP(prefIn.value) || 0); });
+  newIn.addEventListener('change', function () {
+    // on leaving the field, move an out-of-range size to the nearest allowed one
+    if (readP(prefIn.value) === null) return;
+    var v = parseInt(newIn.value, 10);
+    var fixed = limit(isNaN(v) ? splitMin() + 2 : v, splitMin());
+    if (String(fixed) !== newIn.value) { newIn.value = fixed; calculate(); }
+  });
+  $('pMinus').addEventListener('click', function () { stepPrefix(-1); });
+  $('pPlus').addEventListener('click', function () { stepPrefix(1); });
+  $('nMinus').addEventListener('click', function () { stepSplit(-1); });
+  $('nPlus').addEventListener('click', function () { stepSplit(1); });
   $('reset').addEventListener('click', function () {
+    before = null;
     addrIn.value = DEFAULT_ADDR;
     prefIn.value = DEFAULT_PREFIX;
     newIn.value = DEFAULT_SPLIT;
