@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>IP Calculator · IPv4 subnets</title>
+<meta name="description" content="IPv4 subnet calculator: network, broadcast, host range and masks from an address and prefix, with a subnet split table.">
+<meta name="theme-color" content="#F5F2EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23103C36'/%3E%3Cg transform='translate(4 13.6) scale(.193)'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect x='46' y='0' width='260' height='190'/%3E%3C/clipPath%3E%3C/defs%3E%3Cpath d='M10.1 170 L80 18.5 L149.9 170 L130.1 170 L80 61.4 L29.9 170 Z' fill='%23F5F2EA'/%3E%3Cg clip-path='url(%23c)' fill='none' stroke-linecap='round'%3E%3Cpath d='M24 112 C37.6 132 44.4 132 58 112 S78.4 92 92 112 S112.4 132 126 112 S146.4 92 160 112 S180.4 132 194 112 S214.4 92 228 112 S248.4 132 262 112' stroke='%23103C36' stroke-width='28'/%3E%3Cpath d='M24 112 C37.6 132 44.4 132 58 112 S78.4 92 92 112 S112.4 132 126 112 S146.4 92 160 112 S180.4 132 194 112 S214.4 92 228 112 S248.4 132 262 112' stroke='%23FF7A1A' stroke-width='14'/%3E%3C/g%3E%3Cpath d='M10.1 170 L80 18.5 L80 61.4 L29.9 170 Z' fill='%23F5F2EA'/%3E%3Cpath d='M181 22 H280 V40 H199 V170 H181 Z' fill='%23F5F2EA'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tools-sheet.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="bar wrap">
+    <a class="bar-logo" href="../" aria-label="Afiq Firdaus, home">
+      <svg viewBox="0 0 290 190" width="43" height="28" aria-hidden="true" focusable="false">
+        <defs><clipPath id="af-wave"><rect x="46" y="0" width="260" height="190"/></clipPath></defs><path d="M10.1 170 L80 18.5 L149.9 170 L130.1 170 L80 61.4 L29.9 170 Z" fill="#103C36"/><g clip-path="url(#af-wave)" fill="none" stroke-linecap="round"><path d="M24 112 C37.6 132 44.4 132 58 112 S78.4 92 92 112 S112.4 132 126 112 S146.4 92 160 112 S180.4 132 194 112 S214.4 92 228 112 S248.4 132 262 112" stroke="#F5F2EA" stroke-width="26"/><path d="M24 112 C37.6 132 44.4 132 58 112 S78.4 92 92 112 S112.4 132 126 112 S146.4 92 160 112 S180.4 132 194 112 S214.4 92 228 112 S248.4 132 262 112" stroke="#F04E12" stroke-width="12"/></g><path d="M10.1 170 L80 18.5 L80 61.4 L29.9 170 Z" fill="#103C36"/><path d="M181 22 H280 V40 H199 V170 H181 Z" fill="#103C36"/>
+      </svg>
+      Afiq Firdaus
+    </a>
+    <a class="bar-back label" href="../#tools">All tools</a>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Tools">
+  <div class="wrap" style="padding-left:0;padding-right:0">
+    <ul>
+      <li><a href="RSSI.html"><span class="label">T1 · Alignment</span><b>RSSI to Voltage</b></a></li>
+      <li><a href="LinkBudgetV2.html"><span class="label">T2 · Planning</span><b>Link Budget</b></a></li>
+      <li><a href="FSPL.html"><span class="label">T3 · Planning</span><b>FSPL</b></a></li>
+      <li><a href="IPCalc.html" aria-current="page"><span class="label">T4 · Networking</span><b>IP Calculator</b></a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="title-block">
+      <p class="eyebrow label"><b>T4</b> Networking · IPv4</p>
+      <h1>IP calculator</h1>
+      <p class="intro">Enter an IPv4 address and prefix length to get the network, broadcast, usable host range and masks, then split the block into smaller subnets.</p>
+    </div>
+
+    <div class="cols">
+
+      <div class="stack">
+        <div class="panel" role="group" aria-labelledby="in-title">
+          <div class="panel-head label"><span id="in-title"><b>A</b>Inputs</span></div>
+          <div class="panel-body">
+            <div class="fields">
+              <div class="field">
+                <div class="field-top"><label class="label" for="addr">IPv4 address</label></div>
+                <div class="input">
+                  <input type="text" id="addr" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" value="192.168.10.25" placeholder="e.g. 192.168.10.25">
+                </div>
+                <p class="hint">You can also type it with the prefix, such as 10.10.1.5/29, or with a mask, such as 10.10.1.5 255.255.255.248.</p>
+              </div>
+              <div class="field">
+                <div class="field-top">
+                  <label class="label" for="prefix">Prefix length</label>
+                  <div class="seg" role="group" aria-label="Change prefix length">
+                    <button type="button" id="pMinus" aria-label="Shorter prefix, larger network">−</button>
+                    <button type="button" id="pPlus" aria-label="Longer prefix, smaller network">+</button>
+                  </div>
+                </div>
+                <div class="input">
+                  <span class="unit" aria-hidden="true" style="padding:0 0 0 12px">/</span>
+                  <input type="number" id="prefix" min="0" max="32" step="1" inputmode="numeric" value="26">
+                  <span class="unit" id="maskUnit">255.255.255.192</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="panel-foot">
+            <span class="formula">Network = address AND mask<br>Broadcast = network OR wildcard</span>
+            <button class="btn-plain label" type="button" id="reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head label"><span><b>Fig. 1</b>Address split</span><span id="splitLabel">26 network · 6 host bits</span></div>
+          <div class="bits" aria-hidden="true">
+            <div class="octet">
+              <div class="octet-bits"><span class="bit" id="b0">0</span><span class="bit" id="b1">0</span><span class="bit" id="b2">0</span><span class="bit" id="b3">0</span><span class="bit" id="b4">0</span><span class="bit" id="b5">0</span><span class="bit" id="b6">0</span><span class="bit" id="b7">0</span></div>
+              <div class="octet-dec"><span>Octet 1</span><b id="o0">0</b></div>
+            </div>
+            <div class="octet">
+              <div class="octet-bits"><span class="bit" id="b8">0</span><span class="bit" id="b9">0</span><span class="bit" id="b10">0</span><span class="bit" id="b11">0</span><span class="bit" id="b12">0</span><span class="bit" id="b13">0</span><span class="bit" id="b14">0</span><span class="bit" id="b15">0</span></div>
+              <div class="octet-dec"><span>Octet 2</span><b id="o1">0</b></div>
+            </div>
+            <div class="octet">
+              <div class="octet-bits"><span class="bit" id="b16">0</span><span class="bit" id="b17">0</span><span class="bit" id="b18">0</span><span class="bit" id="b19">0</span><span class="bit" id="b20">0</span><span class="bit" id="b21">0</span><span class="bit" id="b22">0</span><span class="bit" id="b23">0</span></div>
+              <div class="octet-dec"><span>Octet 3</span><b id="o2">0</b></div>
+            </div>
+            <div class="octet">
+              <div class="octet-bits"><span class="bit" id="b24">0</span><span class="bit" id="b25">0</span><span class="bit" id="b26">0</span><span class="bit" id="b27">0</span><span class="bit" id="b28">0</span><span class="bit" id="b29">0</span><span class="bit" id="b30">0</span><span class="bit" id="b31">0</span></div>
+              <div class="octet-dec"><span>Octet 4</span><b id="o3">0</b></div>
+            </div>
+          </div>
+          <p class="bits-key"><span class="k-net">Network bits</span><span class="k-host">Host bits</span></p>
+          <p class="sr-only" id="bitsText" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="panel sticky" id="results">
+        <div class="panel-head label"><span><b>B</b>Result</span><span id="typeLabel">—</span></div>
+        <dl class="readouts stacked" aria-live="polite">
+          <div class="readout key">
+            <dt class="label">Network</dt>
+            <dd><span id="outNet">—</span></dd>
+          </div>
+          <div class="readout">
+            <dt class="label">Usable hosts</dt>
+            <dd><span id="outHosts">—</span></dd>
+          </div>
+        </dl>
+        <p class="empty" id="empty" hidden></p>
+        <div class="rows" id="rows">
+          <div class="row"><span class="row-name">Address</span><span class="row-formula">as entered</span><span class="row-value" id="v-addr">—</span></div>
+          <div class="row"><span class="row-name">Subnet mask</span><span class="row-formula">prefix as dotted decimal</span><span class="row-value" id="v-mask">—</span></div>
+          <div class="row"><span class="row-name">Wildcard mask</span><span class="row-formula">NOT mask, for ACLs and OSPF</span><span class="row-value" id="v-wild">—</span></div>
+          <div class="row"><span class="row-name">Network address</span><span class="row-formula">address AND mask</span><span class="row-value" id="v-net">—</span></div>
+          <div class="row"><span class="row-name">Broadcast address</span><span class="row-formula">network OR wildcard</span><span class="row-value" id="v-bcast">—</span></div>
+          <div class="row"><span class="row-name">First usable host</span><span class="row-formula">network + 1</span><span class="row-value" id="v-first">—</span></div>
+          <div class="row"><span class="row-name">Last usable host</span><span class="row-formula">broadcast − 1</span><span class="row-value" id="v-last">—</span></div>
+          <div class="row"><span class="row-name">Total addresses</span><span class="row-formula">2^(32 − prefix)</span><span class="row-value" id="v-total">—</span></div>
+          <div class="row total"><span class="row-name">Usable hosts</span><span class="row-formula">total − 2</span><span class="row-value" id="v-usable">—</span></div>
+          <div class="row"><span class="row-name">Address class</span><span class="row-formula">classful, for reference</span><span class="row-value" id="v-class">—</span></div>
+          <div class="row"><span class="row-name">Address type</span><span class="row-formula">RFC 1918 and special ranges</span><span class="row-value" id="v-type">—</span></div>
+          <div class="row"><span class="row-name">Hex</span><span class="row-formula">address in hexadecimal</span><span class="row-value" id="v-hex">—</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="panel" style="margin-top:24px">
+      <div class="panel-head label"><span><b>Table 1</b>Subnet split</span><span id="splitCount">—</span></div>
+      <div class="panel-body">
+        <div class="fields two">
+          <div class="field">
+            <div class="field-top">
+              <label class="label" for="newPrefix">Split into subnets of</label>
+              <div class="seg" role="group" aria-label="Change subnet size">
+                <button type="button" id="nMinus" aria-label="Larger subnets">−</button>
+                <button type="button" id="nPlus" aria-label="Smaller subnets">+</button>
+              </div>
+            </div>
+            <div class="input">
+              <span class="unit" aria-hidden="true" style="padding:0 0 0 12px">/</span>
+              <input type="number" id="newPrefix" min="0" max="32" step="1" inputmode="numeric" value="28">
+              <span class="unit" id="newMaskUnit">255.255.255.240</span>
+            </div>
+          </div>
+          <p class="note" id="splitNote" style="align-self:end">Each subnet has — usable hosts. The row holding your address is marked.</p>
+        </div>
+      </div>
+      <div class="scroll-x" style="border-top:1px solid var(--ink)">
+        <table class="ref" id="splitTable">
+          <thead><tr><th scope="col">#</th><th scope="col">Network</th><th scope="col">Usable range</th><th scope="col">Broadcast</th></tr></thead>
+          <tbody id="splitBody"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="splitMore" hidden></p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; <span id="yr">2026</span> Afiq Firdaus &mdash; afiqz.com</span>
+    <nav class="label" aria-label="Footer">
+      <a href="../">Home</a>
+      <a href="../#tools">All tools</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  $('yr').textContent = new Date().getFullYear();
+
+  var MAX_ROWS = 256;
+  var DEFAULT_ADDR = '192.168.10.25', DEFAULT_PREFIX = 26, DEFAULT_SPLIT = 28;
+
+  // ── Helpers: addresses are kept as unsigned 32-bit integers ──
+  function parseIp(s) {
+    var m = /^\s*(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\s*$/.exec(s);
+    if (!m) return null;
+    var n = 0;
+    for (var i = 1; i <= 4; i++) {
+      var o = +m[i];
+      if (o > 255) return null;
+      n = n * 256 + o;
+    }
+    return n;
+  }
+
+  function ip(n) {
+    return [n >>> 24, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.');
+  }
+
+  function maskOf(p) { return p === 0 ? 0 : (0xFFFFFFFF << (32 - p)) >>> 0; }
+
+  // a mask such as 255.255.255.248 → 29, or null if the bits are not contiguous
+  function prefixOfMask(n) {
+    for (var p = 0; p <= 32; p++) if (maskOf(p) === n) return p;
+    return null;
+  }
+
+  function fmt(n) { return n.toLocaleString('en-GB'); }
+
+  function addrType(n) {
+    function inNet(base, p) { return ((n & maskOf(p)) >>> 0) === parseIp(base); }
+    if (n === 0xFFFFFFFF) return 'Limited broadcast';
+    if (inNet('0.0.0.0', 8)) return '“This network” (0.0.0.0/8)';
+    if (inNet('10.0.0.0', 8) || inNet('172.16.0.0', 12) || inNet('192.168.0.0', 16)) return 'Private (RFC 1918)';
+    if (inNet('100.64.0.0', 10)) return 'Shared, carrier-grade NAT (RFC 6598)';
+    if (inNet('127.0.0.0', 8)) return 'Loopback';
+    if (inNet('169.254.0.0', 16)) return 'Link-local';
+    if (inNet('192.0.2.0', 24) || inNet('198.51.100.0', 24) || inNet('203.0.113.0', 24)) return 'Documentation (RFC 5737)';
+    if (inNet('198.18.0.0', 15)) return 'Benchmarking (RFC 2544)';
+    if (inNet('224.0.0.0', 4)) return 'Multicast';
+    if (inNet('240.0.0.0', 4)) return 'Reserved';
+    return 'Public';
+  }
+
+  function shortType(t) { return t.replace(/\s*\(.*\)$/, ''); }
+
+  function addrClass(n) {
+    var a = n >>> 24;
+    if (a < 128) return 'A';
+    if (a < 192) return 'B';
+    if (a < 224) return 'C';
+    if (a < 240) return 'D (multicast)';
+    return 'E (reserved)';
+  }
+
+  // network, broadcast, first and last host, counts for one block
+  function block(n, p) {
+    var mask = maskOf(p);
+    var net = (n & mask) >>> 0;
+    var total = Math.pow(2, 32 - p);
+    var bcast = (net + total - 1) >>> 0;
+    var r = { net: net, bcast: bcast, total: total, mask: mask, wild: (~mask) >>> 0 };
+    if (p === 32) { r.first = net; r.last = net; r.usable = 1; r.note = 'single host'; }
+    else if (p === 31) { r.first = net; r.last = bcast; r.usable = 2; r.note = 'point-to-point (RFC 3021)'; }
+    else { r.first = net + 1; r.last = bcast - 1; r.usable = total - 2; }
+    return r;
+  }
+
+  function clampP(v) {
+    v = parseInt(v, 10);
+    if (isNaN(v)) return null;
+    return Math.max(0, Math.min(32, v));
+  }
+
+  // ── Inputs ──
+  var addrIn = $('addr'), prefIn = $('prefix'), newIn = $('newPrefix');
+  var OUT = ['v-addr', 'v-mask', 'v-wild', 'v-net', 'v-bcast', 'v-first', 'v-last', 'v-total', 'v-usable', 'v-class', 'v-type', 'v-hex', 'outNet', 'outHosts'];
+
+  function setPrefix(p) {
+    if (String(p) === prefIn.value) return;
+    prefIn.value = p;
+    newIn.value = Math.min(p + 2, 32);
+  }
+
+  // "10.1.1.5/29" or "10.1.1.5 255.255.255.248" typed into the address field
+  function readAddress() {
+    var raw = addrIn.value.trim();
+    var m = /^([\d.]+)\s*(?:\/\s*(\d{1,2})|\s+([\d.]+))\s*$/.exec(raw);
+    if (m) {
+      if (m[2] !== undefined) {
+        var p = clampP(m[2]);
+        if (p !== null && +m[2] <= 32) setPrefix(p);
+      } else {
+        var mk = parseIp(m[3]);
+        var pm = mk === null ? null : prefixOfMask(mk);
+        if (pm !== null) setPrefix(pm);
+      }
+      return parseIp(m[1]);
+    }
+    return parseIp(raw);
+  }
+
+  function clearAll(msg) {
+    OUT.forEach(function (id) { $(id).textContent = '—'; });
+    $('typeLabel').textContent = '—';
+    $('empty').textContent = msg;
+    $('empty').hidden = false;
+    $('splitBody').textContent = '';
+    $('splitCount').textContent = '—';
+    $('splitMore').hidden = true;
+    $('bitsText').textContent = '';
+  }
+
+  function calculate() {
+    var n = readAddress();
+    var p = clampP(prefIn.value);
+    $('maskUnit').textContent = p === null ? '' : ip(maskOf(p));
+    drawBits(n === null ? 0 : n, p === null ? 0 : p);
+
+    if (n === null) { clearAll('Enter an IPv4 address such as 192.168.10.25.'); return; }
+    if (p === null) { clearAll('Enter a prefix length from 0 to 32.'); return; }
+    $('empty').hidden = true;
+
+    var b = block(n, p);
+    var type = addrType(n);
+    $('outNet').textContent = ip(b.net) + '/' + p;
+    $('outHosts').textContent = fmt(b.usable);
+    $('typeLabel').textContent = shortType(type);
+
+    $('v-addr').textContent = ip(n);
+    $('v-mask').textContent = ip(b.mask);
+    $('v-wild').textContent = ip(b.wild);
+    $('v-net').textContent = ip(b.net);
+    $('v-bcast').textContent = p >= 31 ? 'none' : ip(b.bcast);
+    $('v-first').textContent = ip(b.first);
+    $('v-last').textContent = ip(b.last);
+    $('v-total').textContent = fmt(b.total);
+    $('v-usable').textContent = fmt(b.usable) + (b.note ? ', ' + b.note : '');
+    $('v-class').textContent = addrClass(n);
+    $('v-type').textContent = type;
+    $('v-hex').textContent = '0x' + ('00000000' + n.toString(16).toUpperCase()).slice(-8);
+
+    split(n, p);
+  }
+
+  // ── Fig. 1: the 32 bits ──
+  function drawBits(n, p) {
+    for (var i = 0; i < 32; i++) {
+      var el = $('b' + i);
+      el.textContent = (n >>> (31 - i)) & 1;
+      el.classList.toggle('net', i < p);
+    }
+    for (var o = 0; o < 4; o++) $('o' + o).textContent = (n >>> (24 - o * 8)) & 255;
+    $('splitLabel').textContent = p + ' network · ' + (32 - p) + ' host bits';
+    $('bitsText').textContent = p + ' network bits and ' + (32 - p) + ' host bits.';
+  }
+
+  // ── Table 1: split the block into smaller subnets ──
+  function split(n, p) {
+    var np = clampP(newIn.value);
+    if (np === null) np = Math.min(p + 2, 32);
+    if (np < p) { np = p; }
+    newIn.value = np;
+    $('newMaskUnit').textContent = ip(maskOf(np));
+
+    var parent = block(n, p);
+    var count = Math.pow(2, np - p);
+    var size = Math.pow(2, 32 - np);
+    var one = block(parent.net, np);
+    $('splitCount').textContent = fmt(count) + (count === 1 ? ' subnet' : ' subnets');
+    $('splitNote').textContent = 'Each /' + np + ' has ' + fmt(one.usable) + (one.usable === 1 ? ' usable host' : ' usable hosts') +
+      (one.note ? ' (' + one.note + ')' : '') + '. The row holding your address is marked.';
+
+    var here = Math.floor((n - parent.net) / size);
+    var start = 0;
+    if (count > MAX_ROWS && here >= MAX_ROWS) start = Math.max(0, here - Math.floor(MAX_ROWS / 2));
+    var end = Math.min(count, start + MAX_ROWS);
+
+    var body = $('splitBody');
+    var frag = document.createDocumentFragment();
+    for (var i = start; i < end; i++) {
+      var s = block((parent.net + i * size) >>> 0, np);
+      var tr = document.createElement('tr');
+      if (i === here) tr.className = 'is-here';
+      [String(i + 1), ip(s.net) + '/' + np, ip(s.first) + ' – ' + ip(s.last), np >= 31 ? 'none' : ip(s.bcast)]
+        .forEach(function (t) { var td = document.createElement('td'); td.textContent = t; tr.appendChild(td); });
+      frag.appendChild(tr);
+    }
+    body.textContent = '';
+    body.appendChild(frag);
+
+    var more = $('splitMore');
+    if (count > MAX_ROWS) {
+      more.textContent = 'Showing subnets ' + fmt(start + 1) + ' to ' + fmt(end) + ' of ' + fmt(count) + '.';
+      more.hidden = false;
+    } else {
+      more.hidden = true;
+    }
+  }
+
+  function step(input, d, min) {
+    var v = clampP(input.value);
+    if (v === null) v = min;
+    input.value = Math.max(min, Math.min(32, v + d));
+    calculate();
+  }
+
+  addrIn.addEventListener('input', calculate);
+  addrIn.addEventListener('change', function () {
+    // tidy "10.1.1.5/29" to the bare address once the prefix has been taken from it
+    var m = /^\s*([\d.]+)\s*(\/\s*\d{1,2}|\s+[\d.]+)\s*$/.exec(addrIn.value);
+    if (m && parseIp(m[1]) !== null) { addrIn.value = m[1]; calculate(); }
+  });
+  prefIn.addEventListener('input', function () {
+    var p = clampP(prefIn.value);
+    if (p !== null) newIn.value = Math.min(p + 2, 32);
+    calculate();
+  });
+  newIn.addEventListener('input', calculate);
+  $('pMinus').addEventListener('click', function () { step(prefIn, -1, 0); });
+  $('pPlus').addEventListener('click', function () { step(prefIn, 1, 0); });
+  $('nMinus').addEventListener('click', function () { step(newIn, -1, clampP(prefIn.value) || 0); });
+  $('nPlus').addEventListener('click', function () { step(newIn, 1, clampP(prefIn.value) || 0); });
+  $('reset').addEventListener('click', function () {
+    addrIn.value = DEFAULT_ADDR;
+    prefIn.value = DEFAULT_PREFIX;
+    newIn.value = DEFAULT_SPLIT;
+    calculate();
+    addrIn.focus();
+  });
+
+  calculate();
+})();
+</script>
+
+</body>
+</html>
