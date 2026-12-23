@@ -141,11 +141,12 @@
             <div class="field">
               <div class="field-top"><span class="label" id="zone-label">Malaysia rain zone (R₀.₀₁)</span></div>
               <div class="seg wide two-up" role="group" aria-labelledby="zone-label">
-                <button type="button" class="zone-btn" data-rate="95" aria-pressed="true">Peninsular MY<small>95 mm/h</small></button>
+                <button type="button" class="zone-btn" data-rate="145" aria-pressed="true">All Malaysia<small>145 mm/h</small></button>
+                <button type="button" class="zone-btn" data-rate="95" aria-pressed="false">Peninsular MY<small>95 mm/h</small></button>
                 <button type="button" class="zone-btn" data-rate="120" aria-pressed="false">KL / Coastal<small>120 mm/h</small></button>
-                <button type="button" class="zone-btn" data-rate="145" aria-pressed="false">Sabah / Sarawak<small>145 mm/h</small></button>
                 <button type="button" class="zone-btn" data-rate="" id="customZoneBtn" aria-pressed="false">Custom<small id="customRateDisplay">—</small></button>
               </div>
+              <p class="hint">145 mm/h is ITU rain region P, the worst case for the whole country and the rate Huawei link budgets use.</p>
             </div>
             <div class="field" id="customRainField" hidden>
               <div class="field-top"><label class="label" for="customRain">Custom R₀.₀₁</label></div>
@@ -291,7 +292,7 @@
   function trim(n, dp) { return String(parseFloat(n.toFixed(dp))); }
 
   // ── State ──
-  var activeRainRate = 95;
+  var activeRainRate = 145;
   var polarization = 'H';
   var method = 'new';
 
