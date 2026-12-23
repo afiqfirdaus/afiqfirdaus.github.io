@@ -105,10 +105,17 @@
             <label><input type="radio" name="dish" value="1.2"><span>1.2 m</span></label>
           </div>
         </fieldset>
-        <div class="knob"><label for="km">Path length <output id="kmOut"></output></label><input type="range" id="km" min="1" max="40" step="0.5" value="10"></div>
         <div class="knob"><label for="ha">Height at Site A <output id="haOut"></output></label><input type="range" id="ha" min="10" max="80" step="1" value="46"></div>
         <div class="knob"><label for="hb">Height at Site B <output id="hbOut"></output></label><input type="range" id="hb" min="10" max="80" step="1" value="42"></div>
-        <div class="knob"><label for="rain">Rain <output id="rainOut"></output></label><input type="range" id="rain" min="0" max="150" step="5" value="0"></div>
+        <div class="knob"><label for="km">Path length <output id="kmOut"></output></label><input type="range" id="km" min="1" max="40" step="0.5" value="10"></div>
+        <fieldset>
+          <legend>Polarisation</legend>
+          <div class="chips">
+            <label><input type="radio" name="pol" value="H" checked><span>Horizontal</span></label>
+            <label><input type="radio" name="pol" value="V"><span>Vertical</span></label>
+          </div>
+        </fieldset>
+        <div class="knob wide"><label for="rain">Rain <output id="rainOut"></output></label><input type="range" id="rain" min="0" max="150" step="5" value="0"></div>
       </form>
 
       <dl class="results">
@@ -119,7 +126,7 @@
         <div><dt>Worst clearance</dt><dd><span id="rCl"></span> <small>% of F1</small></dd></div>
       </dl>
     </div>
-    <p class="fine">A teaching model on an invented hill. It assumes 20 dBm transmit power and a −70 dBm receiver threshold. Rain follows ITU-R P.838-3 and P.530, horizontal polarisation; earth bulge uses k = 4/3. For a real hop, open the <a href="../v1/LinkBudgetV2.html">Link Budget calculator</a>.</p>
+    <p class="fine">A teaching model on an invented hill. It assumes 20 dBm transmit power and a −70 dBm receiver threshold. Rain follows ITU-R P.838-3 and the current P.530; earth bulge uses k = 4/3. For a real hop, open the <a href="../v1/LinkBudgetV2.html">Link Budget calculator</a>.</p>
   </div>
 </section>
 

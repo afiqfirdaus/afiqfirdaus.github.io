@@ -243,18 +243,23 @@
   var NS = 'http://www.w3.org/2000/svg', svg = $('profile'), BANDS = [7, 13, 15, 18, 23, 38, 80], THRESH = -70;
   $('bands').innerHTML = BANDS.map(function (b) { return '<label><input type="radio" name="band" value="' + b + '"' + (b === 15 ? ' checked' : '') + '><span>' + b + '</span></label>'; }).join('');
 
-  // ITU-R P.838-3, horizontal polarisation
-  function curve(a, b, c, m, k, x) { return a.reduce(function (s, v, i) { return s + v * Math.exp(-Math.pow((x - b[i]) / c[i], 2)); }, m * x + k); }
-  function specific(f, R) {
-    var x = log10(f);
-    var k = Math.pow(10, curve([-5.33980, -0.35351, -0.23789, -0.94158], [-0.10008, 1.26970, 0.86036, 0.64552], [1.13098, 0.45400, 0.15354, 0.16817], -0.18961, 0.71147, x));
-    var a = curve([-0.14318, 0.29591, 0.32177, -5.37610, 16.1721], [1.82442, 0.77564, 0.63773, -0.96230, -3.29980], [-0.55187, 0.19822, 0.13164, 1.47828, 3.43990], 0.67849, -1.95537, x);
-    return { a: a, g: k * Math.pow(R, a) };
+  // ITU-R P.838-3: log10(k) and alpha are each a sum of Gaussians plus a line, [a, b, c, slope, constant]
+  var P838 = {
+    H: [[[-5.33980, -0.35351, -0.23789, -0.94158], [-0.10008, 1.26970, 0.86036, 0.64552], [1.13098, 0.45400, 0.15354, 0.16817], -0.18961, 0.71147],
+        [[-0.14318, 0.29591, 0.32177, -5.37610, 16.1721], [1.82442, 0.77564, 0.63773, -0.96230, -3.29980], [-0.55187, 0.19822, 0.13164, 1.47828, 3.43990], 0.67849, -1.95537]],
+    V: [[[-3.80595, -3.44965, -0.39902, 0.50167], [0.56934, -0.22911, 0.73042, 1.07319], [0.81061, 0.51059, 0.11899, 0.27195], -0.16398, 0.63297],
+        [[-0.07771, 0.56727, -0.20238, -48.2991, 48.5833], [2.33840, 0.95545, 1.14520, 0.791669, 0.791459], [-0.76284, 0.54039, 0.26809, 0.116226, 0.116479], -0.053739, 0.83433]]
+  };
+  function specific(f, R, pol) {
+    var x = log10(f), p = P838[pol].map(function (t) {
+      return t[0].reduce(function (s, a, i) { return s + a * Math.exp(-Math.pow((x - t[1][i]) / t[2][i], 2)); }, t[3] * x + t[4]);
+    });
+    return { a: p[1], g: Math.pow(10, p[0]) * Math.pow(R, p[1]) };
   }
   // ITU-R P.530 effective path length
-  function rainLoss(f, km, R) {
+  function rainLoss(f, km, R, pol) {
     if (!R) return 0;
-    var s = specific(f, R);
+    var s = specific(f, R, pol);
     var den = 0.477 * Math.pow(km, 0.633) * Math.pow(R, 0.073 * s.a) * Math.pow(f, 0.123) - 10.579 * (1 - Math.exp(-0.024 * km));
     return s.g * km * (den < 0.4 ? 2.5 : 1 / den);
   }
@@ -281,7 +286,7 @@
       up += (i ? ' L' : 'M') + X(t).toFixed(1) + ' ' + Y(los + F).toFixed(1); lo = ' L' + X(t).toFixed(1) + ' ' + Y(los - F).toFixed(1) + lo;
       upS += (i ? ' L' : 'M') + X(t).toFixed(1) + ' ' + Y(los + 0.6 * F).toFixed(1); loS = ' L' + X(t).toFixed(1) + ' ' + Y(los - 0.6 * F).toFixed(1) + loS;
     }
-    var fs = fspl(f, km), rain = rainLoss(f, km, R), obs = edge(-worst * Math.SQRT2);
+    var fs = fspl(f, km), rain = rainLoss(f, km, R, document.querySelector('input[name=pol]:checked').value), obs = edge(-worst * Math.SQRT2);
     var rsl = 20 + 2 * gain(D, f) - fs - rain - obs, fm = rsl - THRESH, bad = worst < 0.6, dead = fm < 0;
     var col = bad ? '#F04E12' : '#1D5A50';
 

@@ -126,7 +126,7 @@ h1{font-size:clamp(54px,9.4vw,150px);font-stretch:118%;font-weight:800;line-heig
 .results small{font-size:.5em;letter-spacing:0;color:var(--soft)}
 .results .main small{font-size:.3em}
 .fine{margin-top:36px;max-width:80ch;font-size:15px;color:var(--soft)}
-@media(min-width:700px){.knobs{grid-template-columns:1fr 1fr}}
+@media(min-width:700px){.knobs{grid-template-columns:1fr 1fr}.knob.wide{grid-column:1/-1}}
 @media(min-width:960px){.bench{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.profile{grid-column:1/-1}.profile{margin-bottom:12px}}
 @media(min-width:1378px){.profile{margin:0 calc((100vw - 1240px)/-2) 12px}.verdict{margin-inline:calc((100vw - 1240px)/2)}}
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Link Budget Calculator</title>
-<meta name="description" content="Microwave link budget calculator with rain fade, ITU-R P.530-17 and P.838-3, Malaysia rain zones.">
+<meta name="description" content="Microwave link budget calculator with rain fade, ITU-R P.530 and P.838-3, Malaysia rain zones.">
 <meta name="theme-color" content="#F5F2EA">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23103C36'/%3E%3Cg transform='translate(4 13.6) scale(.193)'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect x='46' y='0' width='260' height='190'/%3E%3C/clipPath%3E%3C/defs%3E%3Cpath d='M10.1 170 L80 18.5 L149.9 170 L130.1 170 L80 61.4 L29.9 170 Z' fill='%23F5F2EA'/%3E%3Cg clip-path='url(%23c)' fill='none' stroke-linecap='round'%3E%3Cpath d='M24 112 C37.6 132 44.4 132 58 112 S78.4 92 92 112 S112.4 132 126 112 S146.4 92 160 112 S180.4 132 194 112 S214.4 92 228 112 S248.4 132 262 112' stroke='%23103C36' stroke-width='28'/%3E%3Cpath d='M24 112 C37.6 132 44.4 132 58 112 S78.4 92 92 112 S112.4 132 126 112 S146.4 92 160 112 S180.4 132 194 112 S214.4 92 228 112 S248.4 132 262 112' stroke='%23FF7A1A' stroke-width='14'/%3E%3C/g%3E%3Cpath d='M10.1 170 L80 18.5 L80 61.4 L29.9 170 Z' fill='%23F5F2EA'/%3E%3Cpath d='M181 22 H280 V40 H199 V170 H181 Z' fill='%23F5F2EA'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,7 +44,7 @@
   <div class="wrap">
 
     <div class="title-block">
-      <p class="eyebrow label"><b>T2</b> Planning · ITU-R P.530-17 · P.838-3 · Malaysia rain zones</p>
+      <p class="eyebrow label"><b>T2</b> Planning · ITU-R P.530 · P.838-3 · Malaysia rain zones</p>
       <h1>Link budget</h1>
       <p class="intro">Receive level and fade margin for a microwave hop, in clear sky and in rain. Results update as you type.</p>
     </div>
@@ -136,7 +136,7 @@
         </div>
 
         <div class="panel" role="group" aria-labelledby="p4">
-          <div class="panel-head label"><span id="p4"><b>D</b>Rain fade</span><span>ITU-R P.530-17 / P.838-3</span></div>
+          <div class="panel-head label"><span id="p4"><b>D</b>Rain fade</span><span>ITU-R P.530 / P.838-3</span></div>
           <div class="panel-body"><div class="fields">
             <div class="field">
               <div class="field-top"><span class="label" id="zone-label">Malaysia rain zone (R₀.₀₁)</span></div>
@@ -161,7 +161,15 @@
                 <button type="button" id="polV" aria-pressed="false">Vertical (V)</button>
               </div>
             </div>
-            <p class="note warn">ITU-R P.530-17 is based on temperate-region data. In Malaysia's tropical climate, actual rain fade may be higher than predicted, so treat these results as an estimate.</p>
+            <div class="field">
+              <div class="field-top"><span class="label" id="method-label">Rain method (ITU-R P.530)</span></div>
+              <div class="seg wide" role="group" aria-labelledby="method-label">
+                <button type="button" id="mNew" aria-pressed="true">Current<small>P.530-14 to 18</small></button>
+                <button type="button" id="mOld" aria-pressed="false">Older<small>P.530-7/8</small></button>
+              </div>
+              <p class="hint">To check a Huawei report, pick the method named on its last page. Enter the band as the frequency, such as 18 or 23, and choose H for a dual-polarised link.</p>
+            </div>
+            <p class="note warn">ITU-R P.530 is based on temperate-region data. In Malaysia's tropical climate, actual rain fade may be higher than predicted, so treat these results as an estimate.</p>
           </div></div>
         </div>
       </div>
@@ -234,12 +242,12 @@
           <div class="row"><span class="row-name">FSPL total</span><span class="row-formula">20log(f) + 20log(d) + 32.44</span><span class="row-value" id="v-fspl">—</span></div>
           <div class="row"><span class="row-name">System loss (L_sys)</span><span class="row-formula">Tx + Rx + Other</span><span class="row-value" id="v-sysloss">—</span></div>
           <div class="row total"><span class="row-name">RSL, clear sky</span><span class="row-formula">Pt + G_a + G_b − FSPL − L_sys</span><span class="row-value" id="v-rsl">—</span></div>
-        <p class="rows-title label">Rain fade · ITU-R P.838-3 / P.530-17</p>
+        <p class="rows-title label">Rain fade · ITU-R P.838-3 / <span id="f-method">P.530-14 to 18</span></p>
           <div class="row"><span class="row-name">P.838-3 k coefficient</span><span class="row-formula"><span id="f-k">frequency and polarisation</span></span><span class="row-value" id="v-k">—</span></div>
           <div class="row"><span class="row-name">P.838-3 α coefficient</span><span class="row-formula"><span id="f-alpha">frequency and polarisation</span></span><span class="row-value" id="v-alpha">—</span></div>
           <div class="row"><span class="row-name">Rain rate R₀.₀₁</span><span class="row-formula"><span id="f-rainzone">0.01% of time</span></span><span class="row-value" id="v-rainrate">—</span></div>
           <div class="row"><span class="row-name">Specific attenuation (γ)</span><span class="row-formula">k · R^α</span><span class="row-value" id="v-gamma">—</span></div>
-          <div class="row"><span class="row-name">Distance factor (r)</span><span class="row-formula">1/(1 + d/d₀)</span><span class="row-value" id="v-r">—</span></div>
+          <div class="row"><span class="row-name">Distance factor (r)</span><span class="row-formula" id="f-r">path reduction, 2.5 at most</span><span class="row-value" id="v-r">—</span></div>
           <div class="row"><span class="row-name">Effective path (d_eff)</span><span class="row-formula">r · d</span><span class="row-value" id="v-deff">—</span></div>
           <div class="row"><span class="row-name">Rain attenuation (A₀.₀₁)</span><span class="row-formula">γ · d_eff</span><span class="row-value" id="v-rainAtten">—</span></div>
           <div class="row total"><span class="row-name">RSL, under rain</span><span class="row-formula">RSL_clear − A₀.₀₁</span><span class="row-value" id="v-rsl-rain">—</span></div>
@@ -285,6 +293,7 @@
   // ── State ──
   var activeRainRate = 95;
   var polarization = 'H';
+  var method = 'new';
 
   var zoneBtns = document.querySelectorAll('.zone-btn');
 
@@ -315,56 +324,45 @@
     calculate();
   }
 
-  // ── ITU-R P.838-3 coefficients ──
-  // Interpolated for H and V polarisation
-  // [freq_GHz, k_H, alpha_H, k_V, alpha_V]
-  var P838 = [
-    [1,   0.0000387, 0.912,  0.0000352, 0.880],
-    [2,   0.000154,  0.963,  0.000138,  0.923],
-    [4,   0.000650,  1.121,  0.000591,  1.075],
-    [6,   0.00175,   1.308,  0.00155,   1.265],
-    [7,   0.00301,   1.332,  0.00265,   1.312],
-    [8,   0.00454,   1.327,  0.00395,   1.310],
-    [10,  0.0101,    1.276,  0.00887,   1.264],
-    [12,  0.0188,    1.217,  0.0168,    1.200],
-    [13,  0.0245,    1.185,  0.0221,    1.169],
-    [15,  0.0367,    1.154,  0.0335,    1.128],
-    [18,  0.101,     1.060,  0.0920,    1.021],
-    [20,  0.154,     1.000,  0.138,     0.979],
-    [22,  0.188,     1.021,  0.168,     1.009], // interpolated ~23G
-    [23,  0.187,     1.021,  0.167,     1.009],
-    [25,  0.219,     1.028,  0.197,     1.012],
-    [30,  0.263,     1.021,  0.233,     1.009],
-    [35,  0.317,     0.979,  0.280,     0.976],
-    [40,  0.393,     0.967,  0.347,     0.955],
-    [50,  0.479,     0.951,  0.428,     0.942],
-    [60,  0.496,     0.947,  0.449,     0.938],
-    [70,  0.506,     0.952,  0.460,     0.942],
-    [80,  0.507,     0.955,  0.461,     0.944],
-    [90,  0.519,     0.953,  0.476,     0.943],
-    [100, 0.543,     0.947,  0.502,     0.939]
-  ];
-
-  function getP838(freq, pol) {
-    // Interpolate between table entries
-    var lo = P838[0], hi = P838[P838.length - 1];
-    for (var i = 0; i < P838.length - 1; i++) {
-      if (freq >= P838[i][0] && freq <= P838[i + 1][0]) {
-        lo = P838[i]; hi = P838[i + 1]; break;
-      }
-    }
-    var t = (lo[0] === hi[0]) ? 0 : (freq - lo[0]) / (hi[0] - lo[0]);
-    if (pol === 'H') {
-      return { k: lo[1] + t * (hi[1] - lo[1]), alpha: lo[2] + t * (hi[2] - lo[2]) };
-    }
-    return { k: lo[3] + t * (hi[3] - lo[3]), alpha: lo[4] + t * (hi[4] - lo[4]) };
+  function setMethod(m) {
+    method = m;
+    $('mNew').setAttribute('aria-pressed', String(m === 'new'));
+    $('mOld').setAttribute('aria-pressed', String(m === 'old'));
+    calculate();
   }
 
-  // ── ITU-R P.530-17 distance factor r (simplified) ──
-  // r = 1 / (1 + d/d0)  where d0 = 35·exp(−0.015·R001)
-  function distanceFactor(R001, dist_km) {
-    var d0 = 35 * Math.exp(-0.015 * R001);
-    return { r: 1 / (1 + dist_km / d0), d0: d0 };
+  // ── ITU-R P.838-3 coefficients, from the formula in the recommendation ──
+  // log10(k) and alpha = Σ a·exp(−((log10 f − b) / c)²) + m·log10 f + n
+  var P838 = {
+    H: {
+      k: { a: [-5.33980, -0.35351, -0.23789, -0.94158], b: [-0.10008, 1.26970, 0.86036, 0.64552], c: [1.13098, 0.45400, 0.15354, 0.16817], m: -0.18961, n: 0.71147 },
+      alpha: { a: [-0.14318, 0.29591, 0.32177, -5.37610, 16.1721], b: [1.82442, 0.77564, 0.63773, -0.96230, -3.29980], c: [-0.55187, 0.19822, 0.13164, 1.47828, 3.43990], m: 0.67849, n: -1.95537 }
+    },
+    V: {
+      k: { a: [-3.80595, -3.44965, -0.39902, 0.50167], b: [0.56934, -0.22911, 0.73042, 1.07319], c: [0.81061, 0.51059, 0.11899, 0.27195], m: -0.16398, n: 0.63297 },
+      alpha: { a: [-0.07771, 0.56727, -0.20238, -48.2991, 48.5833], b: [2.33840, 0.95545, 1.14520, 0.791669, 0.791459], c: [-0.76284, 0.54039, 0.26809, 0.116226, 0.116479], m: -0.053739, n: 0.83433 }
+    }
+  };
+
+  function getP838(freq, pol) {
+    var x = Math.log10(freq);
+    function fit(t) {
+      return t.a.reduce(function (sum, a, i) { return sum + a * Math.exp(-Math.pow((x - t.b[i]) / t.c[i], 2)); }, t.m * x + t.n);
+    }
+    return { k: Math.pow(10, fit(P838[pol].k)), alpha: fit(P838[pol].alpha) };
+  }
+
+  // ── ITU-R P.530 distance factor r ──
+  // P.530-14 to 18: r = 1 / (0.477·d^0.633·R^(0.073α)·f^0.123 − 10.579·(1 − exp(−0.024d))), 2.5 at most
+  // P.530-7/8:      r = 1 / (1 + d/d0), d0 = 35·exp(−0.015R), with R held at 100 mm/h in d0
+  function distanceFactor(R001, dist_km, freq, alpha) {
+    if (method === 'old') {
+      var d0 = 35 * Math.exp(-0.015 * Math.min(R001, 100));
+      return { r: 1 / (1 + dist_km / d0), d0: d0 };
+    }
+    var den = 0.477 * Math.pow(dist_km, 0.633) * Math.pow(R001, 0.073 * alpha) * Math.pow(freq, 0.123)
+      - 10.579 * (1 - Math.exp(-0.024 * dist_km));
+    return { r: den < 0.4 ? 2.5 : 1 / den, den: den };
   }
 
   // ── Signal quality ──
@@ -443,13 +441,14 @@
     var sysLoss = ltx + lrx + loth;
     var rsl     = Pt + gainA + gainB - fspl - sysLoss;
 
-    // ── Rain fade · P.838-3 + P.530-17 ──
+    // ── Rain fade · P.838-3 + P.530 ──
     var co = getP838(freq, polarization);
     var k = co.k, alpha = co.alpha;
     var gamma = k * Math.pow(R001, alpha);            // specific attenuation, dB/km
     var dist_km = dist / 1000;
-    var df = distanceFactor(R001, dist_km);
-    var r = df.r, d0 = df.d0;
+    var df = distanceFactor(R001, dist_km, freq, alpha);
+    var r = df.r;
+    var methodName = method === 'old' ? 'P.530-7/8' : 'P.530-14 to 18';
     var deff = r * dist_km;                           // effective path, km
     var rainAtten = gamma * deff;                     // total rain attenuation, dB
     var rslRain = rsl - rainAtten;
@@ -493,6 +492,8 @@
     $('v-alpha').textContent = alpha.toFixed(4);
     $('v-rainrate').textContent = R001 + ' mm/h';
     $('v-gamma').textContent = gamma.toFixed(3) + ' dB/km';
+    $('f-method').textContent = methodName;
+    $('f-r').textContent     = method === 'old' ? '1/(1 + d/d₀)' : 'path reduction, 2.5 at most';
     $('v-r').textContent     = r.toFixed(4);
     $('v-deff').textContent  = deff.toFixed(3) + ' km';
     $('v-rainAtten').textContent = '−' + rainAtten.toFixed(2) + ' dB';
@@ -513,10 +514,15 @@
     line('RSL   = ' + Pt.toFixed(2) + ' + ' + gainA.toFixed(2) + ' + ' + gainB.toFixed(2) + ' − ' + fspl.toFixed(2) + ' − ' + sysLoss.toFixed(2));
     line('      = ' + minus(rsl.toFixed(2)) + ' dBm', 'strong');
     line('');
-    line('Rain fade (ITU-R P.838-3 / P.530-17)', 'eq-head');
+    line('Rain fade (ITU-R P.838-3 / ' + methodName + ')', 'eq-head');
     line('γ     = k · R^α = ' + k.toFixed(5) + ' × ' + R001 + '^' + alpha.toFixed(4) + ' = ' + gamma.toFixed(3) + ' dB/km');
-    line('d₀    = 35 · exp(−0.015 × ' + R001 + ') = ' + d0.toFixed(3) + ' km');
-    line('r     = 1 / (1 + ' + dist_km.toFixed(3) + '/' + d0.toFixed(3) + ') = ' + r.toFixed(4));
+    if (method === 'old') {
+      line('d₀    = 35 · exp(−0.015 × ' + Math.min(R001, 100) + ') = ' + df.d0.toFixed(3) + ' km' + (R001 > 100 ? '   (R held at 100 here)' : ''));
+      line('r     = 1 / (1 + ' + dist_km.toFixed(3) + '/' + df.d0.toFixed(3) + ') = ' + r.toFixed(4));
+    } else {
+      line('r     = 1 / (0.477 · d^0.633 · R^(0.073α) · f^0.123 − 10.579 · (1 − exp(−0.024d)))');
+      line(df.den < 0.4 ? '      = 2.5000   (limit reached)' : '      = 1 / ' + df.den.toFixed(4) + ' = ' + r.toFixed(4));
+    }
     line('d_eff = r × d = ' + r.toFixed(4) + ' × ' + dist_km.toFixed(3) + ' = ' + deff.toFixed(3) + ' km');
     line('A₀.₀₁ = γ × d_eff = ' + gamma.toFixed(3) + ' × ' + deff.toFixed(3) + ' = ' + rainAtten.toFixed(2) + ' dB');
     line('RSL_rain = ' + minus(rsl.toFixed(2)) + ' − ' + rainAtten.toFixed(2) + ' = ' + minus(rslRain.toFixed(2)) + ' dBm', 'strong');
@@ -526,6 +532,8 @@
   $('customRain').addEventListener('input', updateCustomDisplay);
   $('polH').addEventListener('click', function () { setPol('H'); });
   $('polV').addEventListener('click', function () { setPol('V'); });
+  $('mNew').addEventListener('click', function () { setMethod('new'); });
+  $('mOld').addEventListener('click', function () { setMethod('old'); });
   ['transmitPower', 'freq', 'pathDist', 'rxThreshold', 'antennaTxSize', 'antennaRxSize', 'txLoss', 'rxLoss', 'otherLoss']
     .forEach(function (id) { $(id).addEventListener('input', calculate); });
 
