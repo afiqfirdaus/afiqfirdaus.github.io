@@ -133,6 +133,14 @@ button, input { font: inherit; color: inherit; }
 
 .bar-back:hover { background: var(--ink); color: var(--paper); }
 
+/* the logo is drawn on whole pixels: never let it shrink */
+.bar-logo svg { flex: none; }
+
+@media (max-width: 359px) {
+  .bar { gap: 8px; }
+  .bar-back { padding: 9px 10px; }
+}
+
 /* the four tools as tabs: 2 × 2 on phones, one row from 620 px */
 .tabs { border-bottom: 1px solid var(--ink); background: var(--sheet); }
 
