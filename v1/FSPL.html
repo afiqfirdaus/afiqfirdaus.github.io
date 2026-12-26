@@ -11,9 +11,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/tools-sheet.css">
+<link rel="stylesheet" href="assets/css/tools-sheet.css?v=2">
 </head>
 <body>
+<canvas class="glyph-field" data-field="light" aria-hidden="true"></canvas>
 
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -46,6 +47,7 @@
     <div class="title-block">
       <p class="eyebrow label"><b>T3</b> Planning · Path loss</p>
       <h1>Free-space path loss</h1>
+      <p class="now" aria-hidden="true"><span class="label">Use it for</span><span class="now-text" id="nowText" data-phrases="Checking loss on a new hop|Comparing 15 GHz with 23 GHz|Finding the Fresnel radius|Reading the wavelength">Checking loss on a new hop</span></p>
       <p class="intro">Enter the carrier frequency and the path distance between the antennas. The loss and the working update as you type.</p>
     </div>
 
@@ -143,7 +145,7 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <span>&copy; <span id="yr">2026</span> Afiq Firdaus &mdash; afiqz.com</span>
+    <span>&copy; <span id="yr">2027</span> Afiq Firdaus &mdash; afiqz.com</span>
     <nav class="label" aria-label="Footer">
       <a href="../">Home</a>
       <a href="../#tools">All tools</a>
@@ -156,7 +158,7 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  $('yr').textContent = new Date().getFullYear();
+  $('yr').textContent = Math.max(2027, new Date().getFullYear());
 
   var freqUnit = 'MHz';
   var distUnit = 'km';
@@ -247,5 +249,6 @@
 })();
 </script>
 
+<script src="assets/js/field.js"></script>
 </body>
 </html>

@@ -11,9 +11,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/tools-sheet.css">
+<link rel="stylesheet" href="assets/css/tools-sheet.css?v=2">
 </head>
 <body>
+<canvas class="glyph-field" data-field="light" aria-hidden="true"></canvas>
 
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -46,6 +47,7 @@
     <div class="title-block">
       <p class="eyebrow label"><b>T1</b> Alignment · Huawei ODU</p>
       <h1>RSSI voltage to RSL</h1>
+      <p class="now" aria-hidden="true"><span class="label">Use it for</span><span class="now-text" id="nowText" data-phrases="Aligning a Huawei ODU|Reading RSSI on a multimeter|Peaking the antenna by voltage|Checking RSL against target">Aligning a Huawei ODU</span></p>
       <p class="intro">Read the RSSI voltage on your multimeter and get the received signal level in dBm, or enter the level you want and get the voltage to aim for.</p>
     </div>
 
@@ -147,7 +149,7 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <span>&copy; <span id="yr">2026</span> Afiq Firdaus &mdash; afiqz.com</span>
+    <span>&copy; <span id="yr">2027</span> Afiq Firdaus &mdash; afiqz.com</span>
     <nav class="label" aria-label="Footer">
       <a href="../">Home</a>
       <a href="../#tools">All tools</a>
@@ -160,7 +162,7 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  $('yr').textContent = new Date().getFullYear();
+  $('yr').textContent = Math.max(2027, new Date().getFullYear());
 
   // Huawei curve: RSL (dBm) = 15.9 × V − 91.6
   var vIn = $('inputY');
@@ -228,5 +230,6 @@
 })();
 </script>
 
+<script src="assets/js/field.js"></script>
 </body>
 </html>

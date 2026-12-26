@@ -11,9 +11,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/tools-sheet.css">
+<link rel="stylesheet" href="assets/css/tools-sheet.css?v=2">
 </head>
 <body>
+<canvas class="glyph-field" data-field="light" aria-hidden="true"></canvas>
 
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -46,6 +47,7 @@
     <div class="title-block">
       <p class="eyebrow label"><b>T4</b> Networking · IPv4</p>
       <h1>IP calculator</h1>
+      <p class="now" aria-hidden="true"><span class="label">Use it for</span><span class="now-text" id="nowText" data-phrases="Planning link management IPs|Splitting a /24 into /30s|Finding the usable host range|Checking a wildcard mask">Planning link management IPs</span></p>
       <p class="intro">Enter an IPv4 address and prefix length to get the network, broadcast, usable host range and masks, then split the block into smaller subnets.</p>
     </div>
 
@@ -178,7 +180,7 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <span>&copy; <span id="yr">2026</span> Afiq Firdaus &mdash; afiqz.com</span>
+    <span>&copy; <span id="yr">2027</span> Afiq Firdaus &mdash; afiqz.com</span>
     <nav class="label" aria-label="Footer">
       <a href="../">Home</a>
       <a href="../#tools">All tools</a>
@@ -191,7 +193,7 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  $('yr').textContent = new Date().getFullYear();
+  $('yr').textContent = Math.max(2027, new Date().getFullYear());
 
   var MAX_ROWS = 256;
   var COLS = ['#', 'Network', 'Usable range', 'Broadcast'];
@@ -509,5 +511,6 @@
 })();
 </script>
 
+<script src="assets/js/field.js"></script>
 </body>
 </html>

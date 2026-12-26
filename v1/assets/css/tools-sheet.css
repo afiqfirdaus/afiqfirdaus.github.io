@@ -655,8 +655,72 @@ h1 {
   .tabs li:last-child { border-right: 1px solid var(--rule-strong); }
 }
 
+/* ── GLYPH FIELD + ROTATING LINE (assets/js/field.js) ─────── */
+/* fixed behind the whole page: faint under the content, stronger in the margins */
+.glyph-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1200ms ease;
+  -webkit-mask-image: linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.2));
+          mask-image: linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.2));
+}
+
+.glyph-field.on { opacity: 1; }
+
+.now {
+  display: flex;
+  flex-direction: column;
+  gap: 2px 12px;
+  margin-top: 14px;
+}
+
+.now .label { color: var(--slate); }
+
+/* one line of fixed height, so a changing phrase never moves the page */
+.now-text {
+  display: block;
+  height: 1.3em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(16px, 5.2vw, 22px);
+  line-height: 1.3;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  color: var(--orange-text);
+  transition: filter 420ms ease, opacity 420ms ease;
+}
+
+.now-text.blur { filter: blur(6px); opacity: 0.25; }
+.now-text .scr { font-family: var(--font-mono); font-weight: 500; font-size: 0.86em; line-height: 0; color: var(--spruce); }
+
+.now-text::after {
+  content: '';
+  display: inline-block;
+  width: 0.5em;
+  height: 0.12em;
+  margin-left: 4px;
+  background: var(--orange);
+}
+
+@media (min-width: 620px) {
+  .now { flex-direction: row; align-items: baseline; }
+}
+
+@media (min-width: 960px) {
+  .glyph-field {
+    -webkit-mask-image: linear-gradient(90deg, #000 0, rgba(0,0,0,.2) max(60px, calc(50% - 532px)), rgba(0,0,0,.2) min(calc(100% - 60px), calc(50% + 532px)), #000 100%);
+            mask-image: linear-gradient(90deg, #000 0, rgba(0,0,0,.2) max(60px, calc(50% - 532px)), rgba(0,0,0,.2) min(calc(100% - 60px), calc(50% + 532px)), #000 100%);
+  }
+}
+
 @media print {
-  .site-header, .tabs, .skip-link, .site-footer nav { display: none !important; }
+  .glyph-field, .now, .site-header, .tabs, .skip-link, .site-footer nav { display: none !important; }
   body, .site-footer { background: #fff !important; color: #000 !important; }
   .panel, .title-block { animation: none !important; }
 }
