@@ -1712,7 +1712,7 @@ input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.12); }
 <!-- ── FOOTER ── -->
 <footer class="site-footer on-dark">
   <div class="wrap footer-grid">
-    <span class="footer-copy">&copy; <span id="yr">2026</span> Afiq Firdaus &mdash; afiqz.com</span>
+    <span class="footer-copy">&copy; <span id="yr">2027</span> Afiq Firdaus &mdash; afiqz.com</span>
     <div class="footer-links mono">
       <a class="em" href="#contact">Email</a>
       <a href="#tools">Tools</a>
@@ -1778,9 +1778,11 @@ input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.12); }
 
   // ── Years of experience, counted from 2017 ────────────────
   var now = new Date();
+  // full years since the start date, 4 December 2017
   var years = now.getFullYear() - 2017;
+  if (now < new Date(now.getFullYear(), 11, 4)) years--;
   document.querySelectorAll('.yrs').forEach(function (el) { el.textContent = years; });
-  $('yr').textContent = now.getFullYear();
+  $('yr').textContent = Math.max(2027, now.getFullYear());
 
   // ── Fig. 1: free-space loss, first Fresnel radius, wavelength ──
   var dist = $('dist');

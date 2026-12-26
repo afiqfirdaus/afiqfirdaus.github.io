@@ -262,7 +262,7 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <span>&copy; <span id="yr">2026</span> Afiq Firdaus &mdash; afiqz.com</span>
+    <span>&copy; <span id="yr">2027</span> Afiq Firdaus &mdash; afiqz.com</span>
     <nav class="label" aria-label="Footer">
       <a href="../">Home</a>
       <a href="../#tools">All tools</a>
@@ -275,7 +275,7 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  $('yr').textContent = new Date().getFullYear();
+  $('yr').textContent = Math.max(2027, new Date().getFullYear());
 
   function drawHop(fGHz, dKm) {
     var ok = fGHz > 0 && dKm > 0;
