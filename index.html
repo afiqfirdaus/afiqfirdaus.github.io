@@ -1162,7 +1162,7 @@ input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.12); }
         <h1 class="hero-name display load load-2" id="hero-title"><span>Afiq</span> <span>Firdaus</span></h1>
         <p class="hero-lead load load-3">
           I install, align, commission and troubleshoot <strong>microwave links</strong>
-          for operators across Peninsular Malaysia. In the field since 2017, <span class="yrs">9</span> years on Huawei RTN, NEC iPASO and SIAE AGS20 radios.
+          for operators across Peninsular Malaysia. In the field since 2017, <span class="yrs">10</span> years on Huawei RTN, NEC iPASO and SIAE AGS20 radios.
         </p>
         <div class="hero-actions load load-4">
           <a class="btn" href="#contact">Get in touch
@@ -1252,7 +1252,7 @@ input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.12); }
     <dl class="facts" data-reveal>
       <div class="fact">
         <dt class="mono">Field experience</dt>
-        <dd><span class="yrs">9</span> years <small>Since 2017, MTK Communication</small></dd>
+        <dd><span class="yrs">10</span> years <small>Since 2017, MTK Communication</small></dd>
       </div>
       <div class="fact">
         <dt class="mono">Projects completed</dt>
@@ -1376,7 +1376,7 @@ input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.12); }
 
     <div class="about-grid">
       <div class="about-text" data-reveal>
-        <p class="lede">I have spent <span class="yrs">9</span> years installing and configuring microwave transmission links, working since 2017 as a Microwave Telecommunication Engineer with MTK Communication.</p>
+        <p class="lede">I have spent <span class="yrs">10</span> years installing and configuring microwave transmission links, working since 2017 as a Microwave Telecommunication Engineer with MTK Communication.</p>
         <p>Huawei RTN is the equipment I know best, and I also work on NEC iPASO and SIAE Microelettronica AGS20 microwave radios, alongside Huawei RAN: TI NodeB and eNodeB. On site I am the engineer and team leader, covering installation, alignment, commissioning, troubleshooting, swaps and upgrades across Peninsular Malaysia.</p>
         <p>Away from the tower I write software. I work with Python, HTML and CSS, Java and Linux, and I follow digital communication, network and cyber security, automation and artificial intelligence. The calculators on this site come from that side of my work.</p>
       </div>
@@ -1676,6 +1676,7 @@ input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.12); }
   // full years since the start date, 4 December 2017
   var years = now.getFullYear() - 2017;
   if (now < new Date(now.getFullYear(), 11, 4)) years--;
+  years = Math.max(10, years);   // shown as 10 from the tenth year onwards
   document.querySelectorAll('.yrs').forEach(function (el) { el.textContent = years; });
   $('yr').textContent = Math.max(2027, now.getFullYear());
 
