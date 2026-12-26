@@ -11,9 +11,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/tools-sheet.css">
+<link rel="stylesheet" href="assets/css/tools-sheet.css?v=2">
 </head>
 <body>
+<canvas class="glyph-field" data-field="light" aria-hidden="true"></canvas>
 
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -46,6 +47,7 @@
     <div class="title-block">
       <p class="eyebrow label"><b>T2</b> Planning · ITU-R P.530 · P.838-3 · Malaysia rain zones</p>
       <h1>Link budget</h1>
+      <p class="now" aria-hidden="true"><span class="label">Use it for</span><span class="now-text" id="nowText" data-phrases="Sizing antennas for a hop|Checking the rain fade margin|Comparing H and V polarisation|Testing a longer path">Sizing antennas for a hop</span></p>
       <p class="intro">Receive level and fade margin for a microwave hop, in clear sky and in rain. Results update as you type.</p>
     </div>
 
@@ -541,5 +543,6 @@
 })();
 </script>
 
+<script src="assets/js/field.js"></script>
 </body>
 </html>
