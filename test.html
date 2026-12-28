@@ -1206,7 +1206,7 @@ input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.12); }
   .now-text { transition: none; }
 }
 
-/* ── TEST: ink stamps, halftone hop, inked tabs, left rail ──── */
+/* ── TEST: ink stamps, inked nav, left rail ──── */
 .ink-defs { position: absolute; width: 0; height: 0; }
 
 /* a phrase stamped in orange ink, with a rough edge */
@@ -1234,72 +1234,11 @@ input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.12); }
 .js [data-reveal] .stamp::before { transform: scaleX(0); transition: transform 460ms var(--ease) 260ms; }
 .js [data-reveal].in .stamp::before { transform: none; }
 @keyframes stamp-in { from { transform: scaleX(0); } }
-.stamp.hit { animation: stamp-hit 260ms var(--ease); }
-@keyframes stamp-hit { from { transform: scale(1.22) rotate(-2deg); opacity: 0.3; } }
-
-/* "try this" prompts */
-.try::before {
-  content: '';
-  display: inline-block;
-  margin: 0 7px 1px 2px;
-  border: 4px solid transparent;
-  border-left: 6px solid var(--orange-dark);
-  border-right: 0;
-}
-
 /* inked underlines on the nav */
 .nav-links a::after { height: 3px; filter: url(#ink-edge); }
 
-/* the halftone hop */
-.ht { background: #0B1714; border-color: #0B1714; color: var(--on-dark); }
-.ht-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 14px 18px 0; font-size: 15px; color: var(--on-dark-2); }
-.ht-head .try { color: var(--on-dark); }
-
-.ht-tabs { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 8px 18px 0; border: 0; min-width: 0; }
-.ht-tabs legend { float: left; width: 100%; }
-.ht-tabs label { position: relative; display: block; cursor: pointer; }
-.ht-tabs input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.ht-tabs span { position: relative; display: block; padding: 9px 1px 8px; font-family: var(--font-mono); font-size: 14px; color: var(--on-dark-2); border-bottom: 1px solid var(--rule-dark); transition: color 140ms ease; }
-.ht-tabs span::after { content: ''; position: absolute; left: -2px; right: -2px; bottom: -2px; height: 4px; background: var(--orange-dark); filter: url(#ink-edge); transform: scaleX(0); transform-origin: left; transition: transform 260ms var(--ease); }
-.ht-tabs input:hover + span, .ht-tabs input:checked + span { color: var(--on-dark); }
-.ht-tabs input:checked + span::after { transform: none; }
-.ht-tabs input:focus-visible + span { outline: 2px solid var(--orange-dark); outline-offset: 2px; }
-
-.ht-scene { position: relative; margin-top: 14px; height: clamp(210px, 58vw, 300px); }
-.ht-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
-.ht-tag { position: absolute; top: 0; padding: 5px 9px 7px; background: #0B1714; font-family: var(--font-mono); font-size: 13px; line-height: 1.35; white-space: nowrap; }
-.ht-tag b { display: block; font-weight: 500; color: var(--orange-dark); }
-.ht-tag.a { left: 9px; }
-.ht-tag.b { right: 9px; text-align: right; }
-
-.ht-ctl { display: grid; gap: 12px 24px; padding: 6px 18px 14px; }
-.ht-ctl .ctl-label { margin-bottom: 0; color: var(--on-dark-2); }
-.ht-ctl .ctl-label output { color: var(--on-dark); text-transform: none; }
-.ht input[type="range"]::-webkit-slider-runnable-track { background: var(--on-dark-2); }
-.ht input[type="range"]::-moz-range-track { background: var(--on-dark-2); }
-.ht :focus-visible { outline-color: var(--orange-dark); }
-
-.ht-margin { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px 14px; padding: 12px 18px 14px; border-top: 1px solid var(--rule-dark); }
-.ht-margin .mono { color: var(--on-dark-2); }
-.ht-bar { position: relative; height: 12px; background: repeating-linear-gradient(135deg, var(--rule-dark) 0 1px, transparent 1px 4px); box-shadow: inset 0 0 0 1px var(--rule-dark); }
-.ht-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: radial-gradient(circle at 1px 1px, #B53A08 0.8px, transparent 1px) 0 0 / 3px 3px, var(--orange-dark); filter: url(#ink-edge); transition: width 260ms var(--ease); }
-.ht-db { min-width: 5.2em; text-align: right; font-family: var(--font-mono); font-weight: 500; font-variant-numeric: tabular-nums; }
-.ht-verdict { grid-column: 1 / -1; min-height: 1.5em; font-size: 15px; color: var(--on-dark-2); }
-.ht-verdict .stamp { margin-right: 8px; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
-
-.ht .readouts { border-top-color: var(--rule-dark); grid-template-columns: repeat(3, 1fr); }
-.ht .readout { padding-left: 18px; }
-.ht .readout + .readout { border-left-color: var(--rule-dark); padding-left: 14px; }
-.ht .readout dt, .ht .readout dd small { color: var(--on-dark-2); }
-.ht .readout dd { font-size: clamp(18px, 5vw, 26px); }
-.ht .readout:first-child dd { color: var(--on-dark); }
-.ht .readout.key dd { color: var(--orange-dark); }
-.ht .hop-foot { border-top-color: var(--rule-dark); padding-left: 18px; padding-right: 18px; color: var(--on-dark-2); font-size: 13px; line-height: 1.5; text-transform: none; letter-spacing: 0; }
-.ht .hop-foot a { color: var(--on-dark); }
-
 /* left rail: heading beside the content */
 @media (min-width: 960px) {
-  .ht-ctl { grid-template-columns: 1fr 1fr; }
   .railed { padding: 64px 0; }
   .railed > .wrap { display: grid; grid-template-columns: 232px minmax(0, 1fr); column-gap: 64px; align-items: start; }
   .railed .section-head { position: sticky; top: calc(var(--nav-h) + 28px); margin: 0; gap: 12px; }
@@ -1389,54 +1328,78 @@ input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.12); }
         </div>
       </div>
 
-      <!-- Fig. 1: a live hop in halftone. Same formulas as the Link Budget tool. -->
-      <div class="hop ht load load-5" role="group" aria-labelledby="hop-title">
-        <p class="ht-head"><span id="hop-title">A microwave hop in the rain.</span> <span class="try">Drag the rain.</span></p>
-        <fieldset class="ht-tabs">
-          <legend class="sr-only">Frequency in GHz</legend>
-          <label><input type="radio" name="band" value="7"><span>7<i class="sr-only"> GHz</i></span></label>
-          <label><input type="radio" name="band" value="13"><span>13<i class="sr-only"> GHz</i></span></label>
-          <label><input type="radio" name="band" value="15" checked><span>15<i class="sr-only"> GHz</i></span></label>
-          <label><input type="radio" name="band" value="18"><span>18<i class="sr-only"> GHz</i></span></label>
-          <label><input type="radio" name="band" value="23"><span>23<i class="sr-only"> GHz</i></span></label>
-          <label><input type="radio" name="band" value="38"><span>38<i class="sr-only"> GHz</i></span></label>
-          <label><input type="radio" name="band" value="80"><span>80<i class="sr-only"> GHz</i></span></label>
-          <span style="border:0;color:var(--on-dark-2)" aria-hidden="true">GHz</span>
-        </fieldset>
-
-        <div class="ht-scene">
-          <canvas id="hopScene" aria-hidden="true"></canvas>
-          <p class="ht-tag a">Site A<b>sending</b></p>
-          <p class="ht-tag b">Site B<b id="tagB">receiving</b></p>
+      <!-- Fig. 1: a live hop. Same FSPL formula as the full calculator. -->
+      <div class="hop load load-5" role="group" aria-labelledby="hop-title">
+        <div class="hop-head mono">
+          <span id="hop-title">Fig. 1 · Line-of-sight hop</span>
         </div>
 
-        <div class="ht-ctl">
-          <div>
-            <label class="ctl-label mono" for="rain"><span>Rain rate</span><output id="outRain" for="rain">40 mm/h</output></label>
-            <input type="range" id="rain" min="0" max="150" step="5" value="40">
-          </div>
+        <div class="hop-plot">
+          <svg class="hop-svg" viewBox="0 0 480 240" aria-hidden="true" focusable="false">
+            <!-- terrain -->
+            <path class="ground" d="M0 210 40 206 64 204 96 203 130 196 168 178 204 158 232 150 262 156 296 176 330 190 372 196 416 198 446 200 480 204V240H0Z"/>
+            <!-- first Fresnel zone -->
+            <ellipse class="fresnel" id="fresnel" cx="240" cy="73" rx="160" ry="22" transform="rotate(1.79 240 73)"/>
+            <!-- towers -->
+            <path class="steel" d="M51 204L60 52M77 204L68 52M51.0 204H77.0M52.1 185H75.9M53.2 166H74.8M54.4 147H73.6M55.5 128H72.5M56.6 109H71.4M57.7 90H70.3M58.9 71H69.1M60.0 52H68.0M51 204L75.9 185L53.2 166L73.6 147L55.5 128L71.4 109L57.7 90L69.1 71L60 52"/>
+            <path class="steel" d="M403 198L412 64M429 198L420 64M403.0 198H429.0M404.3 178.9H427.7M405.6 159.7H426.4M406.9 140.6H425.1M408.1 121.4H423.9M409.4 102.3H422.6M410.7 83.1H421.3M412.0 64H420.0M403 198L427.7 178.9L405.6 159.7L425.1 140.6L408.1 121.4L422.6 102.3L410.7 83.1L420 64"/>
+            <!-- antennas -->
+            <path class="dish" d="M70 56 Q86 68 70 80Z"/>
+            <path class="dish" d="M410 66 Q394 78 410 90Z"/>
+            <!-- line of sight -->
+            <path class="los" d="M80 68 400 78"/>
+            <circle class="pulse" cx="80" cy="68" r="3.5"/>
+            <!-- labels -->
+            <text class="t-site" x="64" y="40" text-anchor="middle">SITE A</text>
+            <text class="t-site" x="416" y="52" text-anchor="middle">SITE B</text>
+            <text x="240" y="34" text-anchor="middle" id="svgFreq">f = 15 GHz</text>
+            <path class="dim" d="M240 73V95M236 95h8" id="f1Tick"/>
+            <text x="240" y="108" text-anchor="middle" id="svgF1">F1</text>
+            <!-- distance dimension -->
+            <path class="dim" d="M64 212v18M416 206v24" stroke="#EDF2EE" style="stroke:#EDF2EE"/>
+            <path class="dim" d="M64 224H416M64 224l7-3.5v7zM416 224l-7-3.5v7z" style="stroke:#EDF2EE;fill:#EDF2EE"/>
+            <rect x="200" y="215" width="80" height="18" fill="#103C36"/>
+            <text class="t-light" x="240" y="228" text-anchor="middle" id="svgDist">d = 8.0 km</text>
+          </svg>
+        </div>
+
+        <div class="hop-controls">
+          <fieldset style="border:0;min-width:0">
+            <legend class="ctl-label mono" style="width:100%"><span>Frequency</span><output id="outFreq">15 GHz</output></legend>
+            <div class="bands">
+              <label><input type="radio" name="band" value="7"><span>7</span></label>
+              <label><input type="radio" name="band" value="13"><span>13</span></label>
+              <label><input type="radio" name="band" value="15" checked><span>15</span></label>
+              <label><input type="radio" name="band" value="18"><span>18</span></label>
+              <label><input type="radio" name="band" value="23"><span>23</span></label>
+              <label><input type="radio" name="band" value="38"><span>38</span></label>
+              <label><input type="radio" name="band" value="80"><span>80</span></label>
+            </div>
+          </fieldset>
           <div>
             <label class="ctl-label mono" for="dist"><span>Path length</span><output id="outDist" for="dist">8.0 km</output></label>
-            <input type="range" id="dist" min="0.5" max="30" step="0.5" value="8">
+            <input type="range" id="dist" min="0.5" max="40" step="0.5" value="8">
           </div>
         </div>
 
-        <div class="ht-margin">
-          <span class="mono">Fade margin</span>
-          <span class="ht-bar" aria-hidden="true"><span class="ht-fill" id="mFill"></span></span>
-          <span class="ht-db"><span id="mDb">0</span> dB</span>
-          <p class="ht-verdict" aria-live="polite"><span class="stamp" id="mStamp">Link up</span><span id="mText"></span></p>
-        </div>
-
-        <dl class="readouts">
-          <div class="readout"><dt class="mono">Path loss</dt><dd><span id="rFspl">134.02</span><small>dB</small></dd></div>
-          <div class="readout"><dt class="mono">Rain loss</dt><dd><span id="rRain">0</span><small>dB</small></dd></div>
-          <div class="readout key"><dt class="mono">Received</dt><dd><span id="rRsl">0</span><small>dBm</small></dd></div>
+        <dl class="readouts" aria-live="polite">
+          <div class="readout">
+            <dt class="mono">Path loss</dt>
+            <dd><span id="rFspl">134.02</span><small>dB</small></dd>
+          </div>
+          <div class="readout">
+            <dt class="mono">F1 radius</dt>
+            <dd><span id="rF1">6.32</span><small>m</small></dd>
+          </div>
+          <div class="readout">
+            <dt class="mono">Wavelength</dt>
+            <dd><span id="rLambda">19.99</span><small>mm</small></dd>
+          </div>
         </dl>
 
         <div class="hop-foot mono">
-          <span>23 dBm, 0.6 m dishes, H-pol, −75 dBm threshold. Rain by ITU-R P.838-3 and P.530.</span>
-          <a class="text-link" href="https://afiqz.com/v1/LinkBudgetV2.html" rel="noopener" target="_blank">Full link budget<span class="sr-only"> (opens in new tab)</span> ↗</a>
+          <span class="formula">FSPL = 20log f + 20log d + 32.44</span>
+          <a class="text-link" href="https://afiqz.com/v1/FSPL.html" rel="noopener" target="_blank">Full calculator<span class="sr-only"> for free-space path loss (opens in new tab)</span> ↗</a>
         </div>
       </div>
 
@@ -1874,266 +1837,36 @@ input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.12); }
   document.querySelectorAll('.yrs').forEach(function (el) { el.textContent = years; });
   $('yr').textContent = Math.max(2027, now.getFullYear());
 
-  // ── ITU-R P.838-3 coefficients, from the formula in the recommendation ──
-  // log10(k) and alpha = Σ a·exp(−((log10 f − b) / c)²) + m·log10 f + n
-  var P838 = {
-    H: {
-      k: { a: [-5.33980, -0.35351, -0.23789, -0.94158], b: [-0.10008, 1.26970, 0.86036, 0.64552], c: [1.13098, 0.45400, 0.15354, 0.16817], m: -0.18961, n: 0.71147 },
-      alpha: { a: [-0.14318, 0.29591, 0.32177, -5.37610, 16.1721], b: [1.82442, 0.77564, 0.63773, -0.96230, -3.29980], c: [-0.55187, 0.19822, 0.13164, 1.47828, 3.43990], m: 0.67849, n: -1.95537 }
-    },
-    V: {
-      k: { a: [-3.80595, -3.44965, -0.39902, 0.50167], b: [0.56934, -0.22911, 0.73042, 1.07319], c: [0.81061, 0.51059, 0.11899, 0.27195], m: -0.16398, n: 0.63297 },
-      alpha: { a: [-0.07771, 0.56727, -0.20238, -48.2991, 48.5833], b: [2.33840, 0.95545, 1.14520, 0.791669, 0.791459], c: [-0.76284, 0.54039, 0.26809, 0.116226, 0.116479], m: -0.053739, n: 0.83433 }
-    }
-  };
-
-  function getP838(freq, pol) {
-    var x = Math.log10(freq);
-    function fit(t) {
-      return t.a.reduce(function (sum, a, i) { return sum + a * Math.exp(-Math.pow((x - t.b[i]) / t.c[i], 2)); }, t.m * x + t.n);
-    }
-    return { k: Math.pow(10, fit(P838[pol].k)), alpha: fit(P838[pol].alpha) };
-  }
-
-  // ── Fig. 1: link budget for a hop in rain, as in the Link Budget tool ──
+  // ── Fig. 1: free-space loss, first Fresnel radius, wavelength ──
   var dist = $('dist');
-  var rain = $('rain');
   var bands = document.querySelectorAll('input[name="band"]');
-  var scene = { rain: 40, alive: 1, onChange: null };
-  var lastVerdict = '';
-
-  function minus(n, dp) { return n.toFixed(dp).replace('-', '−'); }
 
   function updateHop() {
     var f = 15;
     bands.forEach(function (b) { if (b.checked) f = parseFloat(b.value); });
     var d = parseFloat(dist.value);
-    var R = parseFloat(rain.value);
 
-    var lambda = 0.299792458 / f;                                       // m
-    var gain = 10 * Math.log10(6 * Math.pow(0.6 / lambda, 2));          // 0.6 m dish, each end
     var fspl = 20 * Math.log10(f * 1000) + 20 * Math.log10(d) + 32.44;  // f in MHz, d in km
-    var clear = 23 + 2 * gain - fspl;
+    var lambda = 299.792458 / f;                                        // mm
+    var f1 = 17.32 * Math.sqrt(d / (4 * f));                            // m, at mid-path
 
-    var loss = 0;
-    if (R > 0) {
-      var c = getP838(f, 'H');
-      var den = 0.477 * Math.pow(d, 0.633) * Math.pow(R, 0.073 * c.alpha) * Math.pow(f, 0.123) - 10.579 * (1 - Math.exp(-0.024 * d));
-      loss = c.k * Math.pow(R, c.alpha) * d * (den < 0.4 ? 2.5 : 1 / den);
-    }
-    var rsl = clear - loss;
-    var margin = rsl + 75;
-
-    $('rFspl').textContent = fspl.toFixed(1);
-    $('rRain').textContent = loss.toFixed(1);
-    $('rRsl').textContent = minus(rsl, 1);
+    $('rFspl').textContent = fspl.toFixed(2);
+    $('rF1').textContent = f1.toFixed(2);
+    $('rLambda').textContent = lambda.toFixed(2);
+    $('outFreq').textContent = f + ' GHz';
     $('outDist').textContent = d.toFixed(1) + ' km';
-    $('outRain').textContent = R === 0 ? 'clear sky' : R + ' mm/h';
-    $('mDb').textContent = minus(margin, 1);
-    $('mFill').style.width = Math.max(0, Math.min(100, margin / 50 * 100)) + '%';
+    $('svgFreq').textContent = 'f = ' + f + ' GHz';
+    $('svgDist').textContent = 'd = ' + d.toFixed(1) + ' km';
 
-    var v = margin >= 25 ? ['Link up', 'Good margin.'] :
-            margin >= 15 ? ['Link up', 'Acceptable. Watch it in heavy rain.'] :
-            margin >= 5  ? ['Low margin', 'It may drop in heavy rain.'] :
-            margin >= 0  ? ['Very low', 'High risk of an outage.'] :
-                           ['Link down', 'The signal is below the threshold.'];
-    var key = v.join('|');
-    if (key !== lastVerdict) {
-      var st = $('mStamp');
-      st.textContent = v[0];
-      $('mText').textContent = v[1];
-      if (lastVerdict) { st.classList.remove('hit'); void st.offsetWidth; st.classList.add('hit'); }
-      lastVerdict = key;
-    }
-    $('tagB').textContent = margin >= 0 ? 'receiving' : 'no signal';
-
-    // share of the beam that arrives: all of it in clear sky, none at the threshold
-    scene.rain = R;
-    scene.alive = clear + 75 <= 0 ? 0 : Math.max(0, Math.min(1, margin / (clear + 75)));
-    if (scene.onChange) scene.onChange();
+    var ry = Math.max(5, Math.min(34, 5 + f1 * 1.45));
+    $('fresnel').setAttribute('ry', ry.toFixed(1));
+    $('f1Tick').setAttribute('d', 'M240 73V' + (73 + ry).toFixed(1) + 'M236 ' + (73 + ry).toFixed(1) + 'h8');
+    $("svgF1").setAttribute("y", (73 + ry + 13).toFixed(1));
   }
 
   dist.addEventListener('input', updateHop);
-  rain.addEventListener('input', updateHop);
   bands.forEach(function (b) { b.addEventListener('change', updateHop); });
   updateHop();
-
-  // ── Fig. 1: the scene, shaded in grey at low resolution, then dithered to dots ──
-  (function () {
-    var cv = $('hopScene');
-    var out = cv.getContext('2d');
-    var buf = document.createElement('canvas');
-    var g = buf.getContext('2d', { willReadFrequently: true });
-    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var B = [0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,
-             3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
-    var w, h, k, A, C, stat, img, waves = [], drops = [], bits = [], seen = true, t = 0, wet = scene.rain / 150;
-
-    function grey(v, a) { v = Math.round(v * 255); return 'rgba(' + v + ',' + v + ',' + v + ',' + (a === undefined ? 1 : a) + ')'; }
-
-    function tower(c, x, top, dir) {
-      var wT = 5 * k, wB = 13 * k, n = 9, i;
-      c.lineWidth = Math.max(1, 1.5 * k);
-      c.strokeStyle = grey(0.5);
-      c.beginPath();
-      c.moveTo(x - wT, top); c.lineTo(x - wB, h);
-      c.moveTo(x + wT, top); c.lineTo(x + wB, h);
-      for (i = 0; i <= n; i++) {
-        var y = top + (h - top) * i / n, ww = wT + (wB - wT) * i / n;
-        var y2 = top + (h - top) * (i + 1) / n, w2 = wT + (wB - wT) * (i + 1) / n;
-        c.moveTo(x - ww, y); c.lineTo(x + ww, y);
-        c.moveTo(x + (i % 2 ? ww : -ww), y); c.lineTo(x + (i % 2 ? -w2 : w2), y2);
-      }
-      c.stroke();
-    }
-
-    // a shrouded microwave dish in three-quarter view; dir 1 faces right, -1 faces left
-    function dish(c, x, y, r, dir) {
-      c.save();
-      c.translate(x, y);
-      c.scale(dir, 1);
-      var rx = r * 0.34, len = r * 0.62, gr;
-      // radio unit on the back
-      c.fillStyle = grey(0.32); c.fillRect(-len - r * 0.72, -r * 0.24, r * 0.5, r * 0.5);
-      c.fillStyle = grey(0.62); c.fillRect(-len - r * 0.72, -r * 0.24, r * 0.5, r * 0.08);
-      // back of the reflector
-      gr = c.createRadialGradient(-len, -r * 0.35, r * 0.05, -len, 0, r);
-      gr.addColorStop(0, grey(0.6)); gr.addColorStop(1, grey(0.08));
-      c.fillStyle = gr;
-      c.beginPath(); c.ellipse(-len, 0, r * 0.52, r * 0.98, 0, Math.PI / 2, Math.PI * 1.5); c.fill();
-      // shroud
-      gr = c.createLinearGradient(0, -r, 0, r);
-      gr.addColorStop(0, grey(0.5)); gr.addColorStop(0.22, grey(0.92)); gr.addColorStop(0.55, grey(0.34)); gr.addColorStop(1, grey(0.05));
-      c.fillStyle = gr;
-      c.beginPath(); c.moveTo(-len, -r); c.lineTo(0, -r); c.ellipse(0, 0, rx, r, 0, -Math.PI / 2, Math.PI / 2, true); c.lineTo(-len, r);
-      c.ellipse(-len, 0, rx, r, 0, Math.PI / 2, Math.PI * 1.5); c.fill();
-      // front cover
-      gr = c.createRadialGradient(-rx * 0.2, -r * 0.35, r * 0.05, 0, 0, r * 1.02);
-      gr.addColorStop(0, grey(1)); gr.addColorStop(0.45, grey(0.74)); gr.addColorStop(1, grey(0.22));
-      c.fillStyle = gr;
-      c.beginPath(); c.ellipse(0, 0, rx, r, 0, 0, 7); c.fill();
-      c.strokeStyle = grey(1); c.lineWidth = Math.max(1, k);
-      c.beginPath(); c.ellipse(0, 0, rx, r, 0, 0, 7); c.stroke();
-      c.strokeStyle = grey(0.12);
-      c.beginPath(); c.ellipse(0, 0, rx * 0.88, r * 0.9, 0, 0, 7); c.stroke();
-      c.restore();
-    }
-
-    function resize() {
-      var r = cv.parentNode.getBoundingClientRect();
-      w = cv.width = buf.width = Math.max(80, Math.round(r.width / 2));   // one dot is 2 px
-      h = cv.height = buf.height = Math.max(60, Math.round(r.height / 2));
-      k = Math.min(1.15, w / 240);
-      img = out.createImageData(w, h);
-      var R = Math.min(h * 0.24, w * 0.14);
-      A = { x: w * 0.235, y: h * 0.47, r: R };
-      C = { x: w * 0.765, y: h * 0.47, r: R };
-
-      stat = document.createElement('canvas'); stat.width = w; stat.height = h;
-      var c = stat.getContext('2d'), i, x, gr;
-      // hills
-      [[0.8, 0.2, 0.06, 1.3], [0.9, 0.42, 0.05, 2.6]].forEach(function (L, n) {
-        gr = c.createLinearGradient(0, h * (L[0] - 0.12), 0, h);
-        gr.addColorStop(0, grey(L[1])); gr.addColorStop(1, grey(0.03));
-        c.fillStyle = gr; c.beginPath(); c.moveTo(0, h);
-        for (x = 0; x <= w; x += 2) c.lineTo(x, h * (L[0] - L[2] * (Math.sin(x / w * 6.3 * L[3] + n * 2) + 0.5 * Math.sin(x / w * 17 + n))));
-        c.lineTo(w, h); c.fill();
-      });
-      tower(c, A.x - R * 1.02, A.y - R * 1.35);
-      tower(c, C.x + R * 1.02, C.y - R * 1.35);
-      dish(c, A.x, A.y, R, 1);
-      dish(c, C.x, C.y, R, -1);
-
-      waves = []; drops = []; bits = [];
-      for (i = 0; i < 150; i++) waves.push(spawn({}, Math.random()));
-      for (i = 0; i < 260; i++) drops.push({ x: Math.random() * w * 1.2, y: Math.random() * h, v: 0.8 + Math.random() * 0.7 });
-    }
-
-    function spawn(p, at) {
-      p.t = at || 0;
-      p.o = (Math.random() + Math.random() - 1);     // offset across the beam
-      p.u = Math.random();                            // reaches B only if u < share that arrives
-      p.end = 0.12 + Math.random() * 0.8;             // where the rain takes it otherwise
-      p.v = 0.42 + Math.random() * 0.16;
-      return p;
-    }
-
-    function dot(x, y, r, gg, b) {
-      x |= 0; y |= 0;
-      if (x < 0 || y < 0 || x >= w || y >= h) return;
-      var i = (y * w + x) * 4, D = img.data;
-      D[i] = r; D[i + 1] = gg; D[i + 2] = b; D[i + 3] = 255;
-    }
-
-    function draw(dt) {
-      t += dt;
-      wet += (scene.rain / 150 - wet) * (still ? 1 : Math.min(1, dt * 4));
-      var i, j, p;
-      g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
-      // clouds roll in with the rain
-      if (wet > 0.01) {
-        for (i = 0; i < 9; i++) {
-          var cx = ((i * 0.137 + t * 0.006) % 1.3 - 0.15) * w, cy = h * (0.02 + 0.05 * Math.sin(i * 2.1)), cr = h * (0.24 + 0.07 * Math.sin(i * 3.7));
-          var gr = g.createRadialGradient(cx, cy - cr * 0.2, 0, cx, cy, cr);
-          gr.addColorStop(0, grey(0.62, Math.min(1, wet * 1.8))); gr.addColorStop(1, grey(0.4, 0));
-          g.fillStyle = gr; g.fillRect(cx - cr, cy - cr, cr * 2, cr * 2);
-        }
-      }
-      g.drawImage(stat, 0, 0);
-      // rain
-      var n = Math.round(drops.length * Math.pow(wet, 0.8));
-      g.strokeStyle = grey(0.8); g.lineWidth = 1; g.beginPath();
-      for (i = 0; i < n; i++) {
-        p = drops[i];
-        p.y += p.v * h * 1.5 * dt; p.x -= p.v * h * 0.22 * dt;
-        if (p.y > h) { p.y = -6; p.x = Math.random() * w * 1.2; }
-        g.moveTo(p.x, p.y); g.lineTo(p.x - 1, p.y + 4 + wet * 3);
-      }
-      g.stroke();
-
-      // ordered dither: grey to dots
-      var S = g.getImageData(0, 0, w, h).data, D = img.data;
-      for (j = 0; j < h; j++) for (i = 0; i < w; i++) {
-        var q = (j * w + i) * 4, on = S[q] > (B[(j & 7) * 8 + (i & 7)] + 0.5) * 3.98;
-        D[q] = 226; D[q + 1] = 234; D[q + 2] = 229; D[q + 3] = on ? 255 : 0;
-      }
-
-      // the beam
-      var x0 = A.x + A.r * 0.3, x1 = C.x - C.r * 0.3, spread = A.r * 0.62;
-      for (i = 0; i < waves.length; i++) {
-        p = waves[i];
-        p.t += p.v * dt;
-        var lost = p.u >= scene.alive;
-        if (p.t >= (lost ? p.end : 1)) {
-          if (lost && bits.length < 90) bits.push({ x: x0 + (x1 - x0) * p.end, y: A.y + p.o * spread * (0.45 + 0.75 * Math.sin(Math.PI * p.end)), vx: 8 - Math.random() * 14, vy: 6, a: 0.7 });
-          spawn(p, Math.random() * 0.06);
-          continue;
-        }
-        var x = x0 + (x1 - x0) * p.t, y = A.y + p.o * spread * (0.45 + 0.75 * Math.sin(Math.PI * p.t));
-        dot(x, y, 255, 176, 128); dot(x - 1, y, 255, 122, 61); dot(x - 2, y, 255, 122, 61); dot(x - 3, y, 200, 74, 24);
-      }
-      // what the rain knocks out of it
-      for (i = bits.length - 1; i >= 0; i--) {
-        p = bits[i];
-        p.a -= dt; p.vy += 90 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
-        if (p.a <= 0) bits.splice(i, 1); else dot(p.x, p.y, 200, 74, 24);
-      }
-      out.putImageData(img, 0, 0);
-    }
-
-    resize();
-    draw(0);
-    var rt;
-    addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { resize(); draw(0); }, 120); });
-    if (still) { scene.onChange = function () { draw(0); }; return; }
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(cv);
-    var last = performance.now(), acc = 0;
-    requestAnimationFrame(function loop(now) {
-      acc += Math.min(0.1, (now - last) / 1000); last = now;
-      if (acc >= 1 / 31) { if (seen && !document.hidden) draw(acc); acc = 0; }
-      requestAnimationFrame(loop);
-    });
-  })();
 
   // ── RSSI voltage ↔ RSL (Huawei curve: RSL = 15.9 × V − 91.6) ──
   var vIn = $('rssiV');
